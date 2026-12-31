@@ -1,5 +1,5 @@
 /* =========================================================
-   PICKD – eigene Zeichnungen (Automat, Snacks, Figuren)
+   PICKD – eigene Zeichnungen (Automat und Snacks)
    Alles selbst gezeichnet, keine Fotos und keine Markenlogos.
    Jeder Snack steht mit der Mitte unten auf dem Punkt 0,0.
    ========================================================= */
@@ -20,7 +20,6 @@
       <path d="M-24-45h48v6h-48z" fill="${WEISS}" ${strich}/><path d="M24-44l6-5" ${strich}/>${wort(t, 0, -26, t.length > 5 ? 10 : 12.500, tf)}`,
     flasche: (f, g, t, tf) => `<path d="M-5.500-58v6q-8 5-8 14v35q0 3 3 3h21q3 0 3-3v-35q0-9-8-14v-6z" fill="${f}" ${strich}/><path d="M-7-65h14v7h-14z" fill="${g}" ${strich}/><path d="M-13.500-33h27v18h-27z" fill="${g}" ${strich}/>${wort(t, 0, -20.800, t.length > 5 ? 8 : 9.500, tf)}`,
     dose: (f, g, t, tf) => `<path d="M-10-50h20l4 6v38l-4 6h-20l-4-6v-38z" fill="${f}" ${strich}/><path d="M-14-44h28M-14-6h28" ${strich} stroke-width="1.6"/><path d="M-12.600-15q12-9 25.200 0v8h-25.200z" fill="${g}"/><path d="M-3-50q3-5 7-1" ${strich} fill="none" stroke-width="2"/>${wort(t, 0, -26, 11, tf)}`,
-    raetsel: (f, g, t, tf) => `<path d="M-19-58h38l-2 8q5 24 3 50h-40q-2-26 3-50z" fill="${f}" ${strich} stroke-dasharray="6 4.500"/>${wort(t, 0, -13, 42, tf)}`,
     karton: (f, g, t, tf) => `<path d="M-14-46l5-10h18l5 10v46h-28z" fill="${f}" ${strich}/><path d="M-14-46h28" ${strich} stroke-width="1.6"/><circle cx="0" cy="-12" r="8" fill="${g}" ${strich} stroke-width="2"/>${wort(t, 0, -30, 10.500, tf)}`,
     brot: (f, g, t, tf) => `<path d="M-25-3L20-46q4-3 5 2l1 38q0 6-6 6h-43q-5 0-2-3z" fill="${f}" ${strich}/><path d="M-13-6q5-5 9-1t9-1 9 1 6-2" fill="none" stroke="${g}" stroke-width="6" stroke-linecap="round"/>${wort(t, 10, -17, 10, tf)}`,
     kaese: (f, g, t, tf) => `<circle cx="0" cy="-21" r="21" fill="${f}" ${strich}/><circle cx="0" cy="-21" r="14.500" fill="${g}" ${strich} stroke-width="1.800"/>${wort(t, 0, -17, 10, tf)}`
@@ -40,7 +39,6 @@
     'voeslauer-still': ['flasche', '#c5ecff', '#46b8b0', 'still', T], 'voeslauer-prickelnd': ['flasche', '#c5ecff', BLAU, 'Blubb', T], 'roemerquelle': ['flasche', '#ffd0e2', '#ff6fa3', 'Frucht', T],
     'noem-drink-erdbeere': ['flasche', '#ffd0dc', '#ff5b7f', 'Skyr', T], 'milbona-drink-vanille': ['flasche', '#fff3c4', GELB, 'Vanille', T], 'noem-pro35-banane': ['flasche', '#fff09a', '#ffc933', 'Banane', T], 'schaerdinger-kakao': ['flasche', '#c98d67', '#f3d3b8', 'Kakao', T],
     'coke-zero': ['dose', '#e3202b', T, 'Cola', WEISS], 'redbull-sf': ['dose', '#b9d9ff', '#3c6fe0', 'Bull', T], 'monster-ultra': ['dose', WEISS, '#b7bcc8', 'Ultra', T], 'emmi-latte-hp': ['dose', '#e2bd95', BRAUN, 'Latte', T],
-    'wunsch': ['raetsel', WEISS, WEISS, '?', ROT],
     'vitacoco': ['karton', '#8edcf2', WEISS, 'Coco', T]
   };
   const ERSATZ = { Riegel: ['riegel', LILA, LIME, '', T], Snack: ['beutel', LILA, LIME, '', T], Gekühlt: ['becher', WEISS, LILA, '', T], Getränk: ['flasche', '#c5ecff', LILA, '', T] };
@@ -93,17 +91,4 @@
       <g transform="translate(56 438)" fill="${WEISS}" stroke="${T}" stroke-width="4.500" stroke-linejoin="round"><path d="M-14-13q12-8 22-2l12 5q7 4 2 9l3 1q5 5-1 8 2 6-5 7-14 5-27-1-14-10-6-27z"/><path d="M7 0h14M6 9h13" fill="none" stroke-width="3.500" stroke-linecap="round"/></g>
     </svg>`;
   };
-
-  /* ---------- Ein Snack mit Gesicht, Armen und Beinen ---------- */
-  S.figur = function (id, b, art) {
-    const arme = art === 'zeigt'
-      ? `<path d="M-21-30Q-44-24-34-4M21-34q20 0 26-26" stroke-width="4"/>` : `<path d="M-15-30q-20-4-20-22M15-30q20-4 22-20" stroke-width="4"/>`;
-    return `<svg viewBox="-60 -72 120 104" aria-hidden="true"><ellipse cx="0" cy="29" rx="34" ry="2.600" fill="${T}" opacity=".18"/>
-      <g fill="none" stroke="${T}" stroke-linecap="round"><path d="M-8-2v24M9-2v24" stroke-width="4"/>${arme}</g>
-      <g transform="translate(-10 27) scale(.3)">${schuh(0, 0, -1)}</g><g transform="translate(11 27) scale(.3)">${schuh(0, 0, 1)}</g>
-      ${S.snack({ id })}
-      ${art === 'zeigt' ? `<circle cx="-34" cy="-3" r="4.600" fill="${WEISS}" stroke="${T}" stroke-width="1.600"/><circle cx="47" cy="-62" r="4.600" fill="${WEISS}" stroke="${T}" stroke-width="1.600"/>` : ''}
-      ${b}</svg>`;
-  };
-  S.auge = auge;
 })();

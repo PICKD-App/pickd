@@ -1,7 +1,7 @@
 /* =========================================================
    PICKD – neue Startseite (Entwurf)
    Suche, Filter, Karte, Liste, GPS und Produktdetails kommen
-   unverändert aus kunde.js. Hier: Automat, Nährwerte, Wünsche.
+   unverändert aus kunde.js. Hier: Automat und Wünsche.
    ========================================================= */
 (function () {
   const S = window.PICKD;
@@ -35,19 +35,11 @@
     if (fach) { e.preventDefault(); fach.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
   });
 
-  /* Nährwerte am Beispiel eines geprüften Produkts */
-  const p = S.produkt('risbellis'), f = p.portion / 100, n = p.naehrwerte;
-  el('drin-bild').innerHTML = S.figur('risbellis', '', 'zeigt');
-  el('drin-werte').innerHTML = [['Energie', S.zahl(n.kcal * f), 'kcal'], ['Eiweiß', S.zahl(n.eiweiss * f), 'g'], ['Zucker', S.zahl(n.zucker * f), 'g'], ['Fett', S.zahl(n.fett * f), 'g']]
-    .map(([t, w, e]) => `<div><dt>${t}</dt><dd>${w} ${e}</dd></div>`).join('') +
-    `<button type="button" data-produkt="${p.id}">${S.esc(p.name)}, ${S.portionText(p)}: alles ansehen</button>`;
-
   /* Wünsche */
-  el('wunsch-bild').innerHTML = S.figur('wunsch', '', 'zeigt');
   function wuensche() {
     el('wunsch-ort').textContent = S.automat(ort).name;
     el('wunsch-start').innerHTML = S.wuensche(ort).slice(0, 4).map(w => `<li><span>${S.esc(w.text)}</span>
-      <button type="button" data-like="${w.id}" aria-pressed="${S.wunschGeliked(w.id)}" aria-label="Will ich auch: ${S.esc(w.text)}, ${w.likes} Stimmen">${w.likes}</button></li>`).join('') ||
+      <button type="button" data-like="${w.id}" aria-pressed="${S.wunschGeliked(w.id)}" aria-label="Will ich auch: ${S.esc(w.text)}, ${w.likes} Stimmen">${S.wunschGeliked(w.id) ? 'Dabei' : 'Will ich auch'} · ${w.likes}</button></li>`).join('') ||
       '<li><span>Noch keine Wünsche</span></li>';
   }
   el('wunsch-formular').addEventListener('submit', e => {

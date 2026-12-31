@@ -31,51 +31,45 @@
       <div class="held-bild" id="automat-bild"></div>
     </section>
 
-    <div id="ansicht-karte">
-      <section class="finden" id="finden">
-        <h2>Worauf hast du Lust?</h2>
-        <input type="search" id="suche" placeholder="Skyr, Riegel, Cola …" aria-label="Produkt suchen" autocomplete="off">
+    <section class="ruhig" id="finden">
+      <h2>Automaten finden</h2>
+      <div id="ansicht-karte">
+        <input type="search" id="suche" placeholder="Produkt suchen, z. B. Skyr" aria-label="Produkt suchen" autocomplete="off">
         <div class="filter" data-filterleiste></div>
-        <div class="liste-kopf">
-          <p id="liste-titel" role="status">Alle Automaten</p>
-          <button id="standort-knopf" type="button">Welcher ist am nächsten?</button>
+        <div class="finden-raster">
+          <div>
+            <div class="liste-kopf">
+              <p id="liste-titel" role="status">Alle Automaten</p>
+              <button class="link" id="standort-knopf" type="button">Nächster Automat</button>
+            </div>
+            <p class="versteckt" id="standort-hinweis" role="status"></p>
+            <div id="automaten-liste"></div>
+          </div>
+          <div id="karte" aria-label="Karte mit allen PICKD-Automaten"></div>
         </div>
-        <p class="versteckt" id="standort-hinweis" role="status"></p>
-        <div id="automaten-liste"></div>
-      </section>
-      <div class="karte-band"><div id="karte" aria-label="Karte mit allen PICKD-Automaten"></div></div>
-    </div>
-
-    <section class="drin">
-      <div class="drin-bild" id="drin-bild" aria-hidden="true"></div>
-      <div class="drin-text">
-        <h2>Und was steckt drin?</h2>
-        <p>Zu jedem Produkt siehst du die Nährwerte. Pro 100 g und für die ganze Packung.</p>
-        <dl id="drin-werte"></dl>
       </div>
     </section>
 
-    <section class="wunsch" id="wuensche">
+    <section class="ruhig zwei" id="wuensche">
       <div>
-        <h2>Fehlt dir was?</h2>
-        <p>Wünsch dir ein Produkt für <b id="wunsch-ort"></b> oder gib einem Wunsch deine Stimme.</p>
+        <h2>Produkt wünschen</h2>
+        <p>Was fehlt dir im Automaten <span id="wunsch-ort"></span>?</p>
+      </div>
+      <div>
         <form id="wunsch-formular">
           <input id="wunsch-text" maxlength="60" required autocomplete="off" placeholder="Dein Wunsch" aria-label="Produktwunsch">
           <button type="submit">Wünschen</button>
         </form>
-      </div>
-      <div>
-        <div class="wunsch-bild" id="wunsch-bild" aria-hidden="true"></div>
         <ul id="wunsch-start"></ul>
       </div>
     </section>
 
-    <section class="team">
-      <h2>Wer macht das?</h2>
-      <p>PICKD ist ein Schulprojekt der Klasse 3IK an der HAK St. Pölten.</p>
-      <div class="foto" role="img" aria-label="Platzhalter für ein Teamfoto">
-        <b>Hier kommt unser Teamfoto hin</b><span>Querformat, alle zusammen, echtes Tageslicht</span>
+    <section class="ruhig zwei">
+      <div>
+        <h2>Über PICKD</h2>
+        <p>PICKD ist ein Schulprojekt der Klasse 3IK an der HAK St. Pölten.</p>
       </div>
+      <div class="foto" role="img" aria-label="Platzhalter für ein Teamfoto">Platzhalter: Teamfoto, Querformat</div>
     </section>
 
     <!-- Automaten-Ansicht: wird erst nach der Freigabe umgebaut, bis dahin führt der Klick zur bisherigen Seite -->
@@ -90,9 +84,9 @@
   </dialog>
 
   <footer>
-    <p class="riese" aria-hidden="true">PICKD.</p>
-    <div><p data-slogan></p>
-      <p class="klein">Demo-Version. Standorte sind Beispiele, Bestand, Verkäufe und Wünsche sind simuliert. Kartendaten © OpenStreetMap. <a href="betreiber.html">Betreiber</a></p></div>
+    <p><b>PICKD.</b> <span data-slogan></span></p>
+    <p>Demo-Version. Standorte sind Beispiele, Bestand, Verkäufe und Wünsche sind simuliert. Kartendaten © OpenStreetMap.</p>
+    <a href="betreiber.html">Betreiber</a>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
