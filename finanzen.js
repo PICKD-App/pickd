@@ -1,19 +1,19 @@
 /* =========================================================
    PICKD – Finanzplan Pilotautomat Schule
-   Werte aus "PICKD_Finanzplan_Pilot_Schule.xlsx" (Blatt "Annahmen" und
+   Werte aus "PICKD_Finanzplan_mit_Umfrage.xlsx" (Blatt "Annahmen" und
    "Sortiment Schule"). Ändert sich der Plan, hier die Zahlen anpassen.
    Alle Beträge netto. Preise und Einkauf stehen hier beim Sortiment, so wie
    in der Excel-Datei – unabhängig vom aktuellen Website-Sortiment (data.js).
    offen: true = in der Excel-Datei gelb markiert (noch offen / prüfen)
    ========================================================= */
 window.PICKD_FINANZPLAN = {
-  quelle: 'PICKD_Finanzplan_Pilot_Schule.xlsx',
+  quelle: 'PICKD_Finanzplan_mit_Umfrage.xlsx',
 
-  // Verkäufe pro Schultag
+  // Verkäufe pro Schultag, aus der Umfrage abgeleitet (167 Antworten, rund 55 Käufe pro Schultag): 50 % / 75 % / 100 % davon
   szenarien: [
-    { name: 'Pessimistisch', verkaeufeProTag: 20 },
-    { name: 'Realistisch', verkaeufeProTag: 35 },
-    { name: 'Optimistisch', verkaeufeProTag: 50 }
+    { name: 'Pessimistisch', verkaeufeProTag: 27 },
+    { name: 'Realistisch', verkaeufeProTag: 41 },
+    { name: 'Optimistisch', verkaeufeProTag: 55 }
   ],
   gewaehltesSzenario: 1, // 0 = pessimistisch, 1 = realistisch, 2 = optimistisch (für den Liquiditätsplan)
 
@@ -34,47 +34,48 @@ window.PICKD_FINANZPLAN = {
 
   // Laufende Kosten pro Monat
   fixkosten: [
-    { name: 'Standortmiete (fix)', betrag: 200, herkunft: 'bei Schule evtl. 0 € und stattdessen Umsatzbeteiligung' },
+    { name: 'Standortmiete (fix)', betrag: 0, herkunft: 'keine fixe Miete, dafür Umsatzbeteiligung' },
     { name: 'Strom und Internet', betrag: 50 },
     { name: 'Wartung und Reparaturen', betrag: 75 },
-    { name: 'Transport und Nachfüllen', betrag: 150 },
+    { name: 'Fahrtkosten fürs Nachfüllen', betrag: 50, herkunft: 'Team füllt selbst nach' },
     { name: 'Versicherung und Verwaltung', betrag: 75 },
     { name: 'Werbung und Sonstiges', betrag: 50 }
   ],
-  umsatzbeteiligung: 0, // Anteil vom Nettoumsatz für die Schule (0,1 = 10 %), noch offen
-  startkapital: 0,      // Eigenmittel/Finanzierung, noch offen
+  umsatzbeteiligung: 0.1, // Anteil vom Nettoumsatz für die Schule (0,1 = 10 %), noch verhandeln
+  startkapital: 9000,     // laut Businessplan 7.6/7.7 (in der Excel-Datei steht 0), Herkunft im Team entscheiden
 
-  // Sortiment im Schul-Automaten laut Excel (Stand vor der Erweiterung auf 38 Produkte).
-  // Preis = Verkauf brutto, einkauf = netto. Gewichtung 1 = normal, 2 = doppelt so oft, 0 = nicht im Automaten
+  // Startsortiment im Schul-Automaten laut Businessplan und Excel.
+  // Preis = Verkauf brutto, einkauf = netto. Gewichtung = Nennungen in der Umfrage je Produktgruppe,
+  // gleich verteilt auf die Produkte der Gruppe. 0 = nicht im Automaten
   sortiment: [
-    { id: 'rawbite', name: 'Rawbite Riegel', ust: 0.1, einkauf: 1.2, preis: 2.3, gewicht: 1 },
-    { id: 'more-bar', name: 'MORE Protein Riegel 50 g', ust: 0.1, einkauf: 1.15, preis: 2.2, gewicht: 1 },
-    { id: 'esn-bar', name: 'ESN Designer Bar 45 g', ust: 0.1, einkauf: 1.4, preis: 2.6, gewicht: 1 },
-    { id: 'bueno-white', name: 'Kinder Bueno White 39 g', ust: 0.1, einkauf: 0.85, preis: 1.6, gewicht: 1, hinweis: 'passt wenig zum USP „gesünder“ – als günstige Alternative begründen oder streichen' },
-    { id: 'nussmix', name: 'Seeberger Nuss-Mix 40 g', ust: 0.1, einkauf: 0.85, preis: 1.7, gewicht: 1 },
-    { id: 'fruechtemix', name: 'Seeberger Trockenfrüchte-Mix 50 g', ust: 0.1, einkauf: 0.9, preis: 1.7, gewicht: 1 },
-    { id: 'riceup', name: 'Rice Up Reiswaffeln Schoko 60 g', ust: 0.1, einkauf: 0.7, preis: 1.4, gewicht: 1 },
-    { id: 'skyr-natur', name: 'Ehrmann Skyr Natur 250 g', ust: 0.1, einkauf: 0.95, preis: 1.8, gewicht: 1 },
-    { id: 'soletti', name: 'Soletti Salzbrezeln 40 g', ust: 0.1, einkauf: 0.55, preis: 1.2, gewicht: 1, hinweis: 'passt wenig zum USP „gesünder“ – als günstige Alternative begründen oder streichen' },
-    { id: 'voeslauer-still', name: 'Vöslauer still 0,5 L', ust: 0.1, einkauf: 0.42, preis: 1.2, gewicht: 1 },
-    { id: 'voeslauer-prickelnd', name: 'Vöslauer prickelnd 0,5 L', ust: 0.1, einkauf: 0.42, preis: 1.2, gewicht: 1 },
-    { id: 'roemerquelle', name: 'Römerquelle Emotion zuckerfrei 0,5 L', ust: 0.2, einkauf: 0.6, preis: 1.7, gewicht: 1 },
-    { id: 'coke-zero', name: 'Coca-Cola Zero 0,33 L Dose', ust: 0.2, einkauf: 0.62, preis: 1.7, gewicht: 1 },
+    { id: 'rawbite', name: 'Rawbite Riegel', ust: 0.1, einkauf: 1.2, preis: 2.3, gewicht: 94 / 3 },
+    { id: 'more-bar', name: 'MORE Protein Riegel 50 g', ust: 0.1, einkauf: 1.15, preis: 2.2, gewicht: 94 / 3 },
+    { id: 'esn-bar', name: 'ESN Designer Bar 45 g', ust: 0.1, einkauf: 1.4, preis: 2.5, gewicht: 94 / 3 },
+    { id: 'bueno-white', name: 'Kinder Bueno White 39 g', ust: 0.1, einkauf: 0.85, preis: 1.6, gewicht: 0, hinweis: 'am 17.11. aus dem Sortiment genommen' },
+    { id: 'nussmix', name: 'Seeberger Nuss-Mix 40 g', ust: 0.1, einkauf: 0.85, preis: 1.9, gewicht: 63 / 2 },
+    { id: 'fruechtemix', name: 'Seeberger Trockenfrüchte-Mix 50 g', ust: 0.1, einkauf: 0.9, preis: 1.9, gewicht: 63 / 2 },
+    { id: 'riceup', name: 'Rice Up Reiswaffeln Schoko 60 g', ust: 0.1, einkauf: 0.7, preis: 1.6, gewicht: 86 / 2 },
+    { id: 'skyr-natur', name: 'Ehrmann Skyr Natur 250 g', ust: 0.1, einkauf: 0.95, preis: 2, gewicht: 55 / 2 },
+    { id: 'soletti', name: 'Soletti Salzbrezeln 40 g', ust: 0.1, einkauf: 0.55, preis: 1.2, gewicht: 0, hinweis: 'am 17.11. aus dem Sortiment genommen' },
+    { id: 'voeslauer-still', name: 'Vöslauer still 0,5 L', ust: 0.2, einkauf: 0.42, preis: 1.5, gewicht: 32 / 2 },
+    { id: 'voeslauer-prickelnd', name: 'Vöslauer prickelnd 0,5 L', ust: 0.2, einkauf: 0.42, preis: 1.5, gewicht: 32 / 2 },
+    { id: 'roemerquelle', name: 'Römerquelle Emotion zuckerfrei 0,5 L', ust: 0.2, einkauf: 0.6, preis: 1.9, gewicht: 79 / 2 },
+    { id: 'coke-zero', name: 'Coca-Cola Zero 0,33 L Dose', ust: 0.2, einkauf: 0.62, preis: 1.9, gewicht: 79 / 2 },
     { id: 'redbull-sf', name: 'Red Bull Sugarfree Cherry 0,25 L Dose', ust: 0.2, einkauf: 1, preis: 2.2, gewicht: 0, hinweis: 'Energydrink – Leitlinie Schulbuffet (Sozialministerium) rät für Schulen ab' },
-    { id: 'vitacoco', name: 'Vita Coco Kokoswasser 330 ml', ust: 0.2, einkauf: 1.25, preis: 2.4, gewicht: 1 },
+    { id: 'vitacoco', name: 'Vita Coco Kokoswasser 330 ml', ust: 0.2, einkauf: 1.25, preis: 2.4, gewicht: 0, hinweis: 'in der Umfrage nicht abgefragt' },
     { id: 'monster-ultra', name: 'Monster Ultra White 0,5 L', ust: 0.2, einkauf: 1, preis: 2.2, gewicht: 0, hinweis: 'Energydrink – Leitlinie Schulbuffet (Sozialministerium) rät für Schulen ab' },
-    { id: 'risbellis', name: 'Risbellis Honig', ust: 0.1, einkauf: 0.6, preis: 1.3, gewicht: 1 },
-    { id: 'skyr-heidelbeere', name: 'Ehrmann Skyr Heidelbeere 400 g', ust: 0.1, einkauf: 1.2, preis: 2.3, gewicht: 1 },
+    { id: 'risbellis', name: 'Risbellis Honig', ust: 0.1, einkauf: 0.6, preis: 1.5, gewicht: 86 / 2 },
+    { id: 'skyr-heidelbeere', name: 'Ehrmann Skyr Heidelbeere 400 g', ust: 0.1, einkauf: 1.2, preis: 2.3, gewicht: 55 / 2 },
     { id: 'sandwich-lachs', name: 'Sandwich Lachs, Salat, Ei', ust: 0.1, einkauf: 1.9, preis: 3.5, gewicht: 0, hinweis: 'Frischware: Kühlkette/Ablaufdatum – erst nach der Pilotphase' }
   ],
 
   offenePunkte: [
-    'Verkäufe pro Schultag mit Umfrage und Schülerzahl der Schule begründen',
     'Kartenleser / Telemetrie: Angebot einholen (falls nicht im Automatenpreis)',
-    'Miete oder Umsatzbeteiligung mit der Schule verhandeln',
-    'Startkapital: Woher kommt das Geld? Davon hängt ab, ob die Liquidität reicht',
+    'Umsatzbeteiligung (10 %) mit der Schule verhandeln',
+    'Startkapital von 9.000 €: Woher kommt das Geld?',
     'Nutzungsdauer des Automaten (5 Jahre) mit der RW-Lehrkraft abklären',
-    'Schultage mit dem Schulkalender NÖ genauer machen'
+    'Schultage mit dem Schulkalender NÖ genauer machen',
+    'Umsatzsteuer für Skyr prüfen (10 % oder 4,9 %)'
   ]
 };
 
@@ -144,6 +145,6 @@ window.PICKD_FINANZEN_RECHNEN = function (plan) {
   return {
     oNetto, oEinkauf, oDB, oDBProzent: oNetto ? oDB / oNetto : 0,
     schultage, gruendung, abschreibbar, startkosten, abschreibung, fixMonat, beteiligung,
-    szenarien, breakEven, monate, tiefststand, startkapitalNoetig: tiefststand < 0 ? -tiefststand : 0
+    szenarien, breakEven, monate, tiefststand, startkapitalNoetig: Math.max(0, (plan.startkapital || 0) - tiefststand)
   };
 };
