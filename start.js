@@ -35,6 +35,31 @@
     if (fach) { e.preventDefault(); fach.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
   });
 
+  /* Liste: zeigt zu jedem Automaten ein paar Snacks, die dort gerade da sind (passend zu Suche und Filter) */
+  const liste = el('automaten-liste');
+  const klein = t => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+  const selten = id => S.alleAutomaten().filter(a => S.sortiment(a.id).includes(id)).length;
+  function auslage(id) {
+    const filter = [...document.querySelectorAll('[data-filter][aria-pressed=true]')].map(b => b.dataset.filter);
+    const worte = klein(el('suche').value).split(/\s+/).filter(Boolean);
+    const da = S.sortiment(id).filter(x => S.bestand(id, x) > 0).map(S.produkt).filter(p =>
+      S.passtZuFiltern(p, filter.filter(f => f !== 'favorit' && f !== 'angebot')) &&
+      (!filter.includes('favorit') || S.istFavorit(p.id)) && (!filter.includes('angebot') || p.angebot) &&
+      worte.every(w => klein(p.name + ' ' + p.kategorie).includes(w)));
+    // aus jeder Kategorie eines, Besonderheiten des Standorts zuerst
+    const stapel = ['Gekühlt', 'Riegel', 'Getränk', 'Snack'].map(k => da.filter(p => p.kategorie === k).sort((a, b) => selten(a.id) - selten(b.id)));
+    const wahl = [];
+    while (wahl.length < 4 && stapel.some(x => x.length)) stapel.forEach(x => x.length && wahl.push(x.shift()));
+    return S.auslage(wahl.slice(0, 4));
+  }
+  function auslagen() {
+    liste.querySelectorAll('.automat-karte').forEach(k => {
+      if (!k.querySelector('.auslage')) k.insertAdjacentHTML('beforeend', `<div class="auslage">${auslage(k.getAttribute('href').split('/').pop())}</div>`);
+    });
+  }
+  new MutationObserver(auslagen).observe(liste, { childList: true });
+  el('guckt').innerHTML = S.guckt;
+
   /* Wünsche */
   function wuensche() {
     el('wunsch-ort').textContent = S.automat(ort).name;

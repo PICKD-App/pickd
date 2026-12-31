@@ -12,7 +12,7 @@
   /* ---------- Packungsformen ---------- */
   const FORM = {
     riegel: (f, g, t, tf) => `<path d="M-14-57l4.7-3 4.6 3 4.7-3 4.7 3 4.6-3 4.7 3v54l-4.7 3-4.6-3-4.7 3-4.7-3-4.6 3-4.7-3z" fill="${f}" ${strich}/>
-      <path d="M-12.500-50h25M-12.500-10h25" ${strich} stroke-width="1.6"/><path d="M6.500-48.500h6v37h-6z" fill="${g}"/>${wort(t, -.5, -30, 13, tf, -90)}`,
+      <path d="M-12.500-50h25M-12.500-10h25" ${strich} stroke-width="1.6"/><path d="M6.500-48.500h6v37h-6z" fill="${g}"/>${wort(t, -.5, -30, t.length > 4 ? 10.500 : 13, tf, -90)}`,
     beutel: (f, g, t, tf, inhalt) => `<path d="M-19-58h38l-2 8q5 24 3 50h-40q-2-26 3-50z" fill="${f}" ${strich}/><path d="M-17-51h34" ${strich} stroke-width="1.6"/>
       ${wort(t, 0, -37, t.length > 7 ? 9 : t.length > 5 ? 10.500 : 12.500, tf)}<g transform="translate(0 -17)">${inhalt === 'waffel' ? `<path d="M0-13q5-4 8 1 6-1 6 5 5 4 0 8 0 7-7 6-4 5-8 1-7 2-8-5-6-3-3-8-2-7 5-7 2-5 7-1z" fill="${g}" ${strich} stroke-width="2"/><path d="M-5-4h.1M3-6h.1M-2 3h.1M6 2h.1" ${strich}/>`
         : `<g ${strich} stroke-width="1.8" fill="${g}"><ellipse cx="-8" cy="2" rx="6.500" ry="4.500" transform="rotate(-30 -8 2)"/><ellipse cx="6" cy="-4" rx="6.500" ry="4.500" transform="rotate(25 6 -4)"/><ellipse cx="4" cy="8" rx="6.500" ry="4.500"/></g>`}</g>`,
@@ -91,4 +91,13 @@
       <g transform="translate(56 438)" fill="${WEISS}" stroke="${T}" stroke-width="4.500" stroke-linejoin="round"><path d="M-14-13q12-8 22-2l12 5q7 4 2 9l3 1q5 5-1 8 2 6-5 7-14 5-27-1-14-10-6-27z"/><path d="M7 0h14M6 9h13" fill="none" stroke-width="3.500" stroke-linecap="round"/></g>
     </svg>`;
   };
+
+  /* Kleine Auslage für die Liste: ein paar Snacks nebeneinander */
+  S.auslage = liste => liste.map(p => `<svg viewBox="-27 -68 54 71" aria-hidden="true">${S.snack(p)}</svg>`).join('');
+
+  /* Der Automat schaut über den Rand (Fußzeile) */
+  S.guckt = `<svg viewBox="0 0 300 128" aria-hidden="true"><path d="M36 134V62q0-46 46-46h136q46 0 46 46v72z" fill="${ROT}" stroke="${T}" stroke-width="6"/>
+    <path d="M236 22q25 10 25 40v70h-25z" fill="#d93820"/><path d="M56 84V66q0-24 24-28" fill="none" stroke="#ffb3a3" stroke-width="7" stroke-linecap="round"/>
+    ${auge(116, 72, 31, -9, 9)}${auge(184, 72, 31, -9, 9)}
+    <g fill="${WEISS}" stroke="${T}" stroke-width="5"><rect x="8" y="106" width="17" height="34" rx="8.500"/><rect x="25" y="101" width="17" height="38" rx="8.500"/><rect x="42" y="106" width="17" height="34" rx="8.500"/><rect x="241" y="106" width="17" height="34" rx="8.500"/><rect x="258" y="101" width="17" height="38" rx="8.500"/><rect x="275" y="106" width="17" height="34" rx="8.500"/></g></svg>`;
 })();
