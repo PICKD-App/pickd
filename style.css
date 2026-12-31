@@ -222,12 +222,20 @@ a { color: var(--farbe-primaer); }
 .produkt-karte.leer { background: var(--farbe-hintergrund); box-shadow: none; }
 .produkt-karte.leer .produkt-bild { opacity: .45; filter: grayscale(1); }
 .produkt-karte.leer .name, .produkt-karte.leer .preis { color: var(--farbe-text-leise); }
-.produkt-karte .favorit-stern { position: absolute; top: 10px; right: 12px; font-size: 16px; }
+.produkt-karte .favorit-stern { position: absolute; top: 9px; right: 7px; font-size: 16px; }
 .produkt-bild {
   width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center;
   font-size: 28px; background: var(--farbe-primaer-hell);
 }
 .produkt-bild img { width: 100%; height: 100%; object-fit: contain; }
+.kernwert {
+  display: flex; align-items: baseline; gap: 5px; padding-bottom: 8px; margin-bottom: 2px;
+  border-bottom: 1px solid var(--farbe-rand); color: var(--farbe-primaer);
+}
+.kernwert b { font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.kernwert > span { font-size: 13px; color: var(--farbe-text-leise); }
+.produkt-karte.leer .kernwert b { color: var(--farbe-text-leise); }
+.kernwert-hinweis { font-size: 12px; color: var(--farbe-text-leise); margin: 12px 0 0; }
 .produkt-karte .name { font-weight: 600; font-size: 14px; line-height: 1.25; }
 .produkt-karte .portion { font-size: 12px; color: var(--farbe-text-leise); }
 .produkt-karte .unten { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-top: auto; gap: 6px; }

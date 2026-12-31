@@ -24,7 +24,7 @@ Gehört zu [[PICKD App]]. Kunden-Seite: `index.html` · Betreiber-Bereich: `betr
 | Pfand bei einem Getränk | `data.js` | beim Produkt `pfand: 0.25` (Plastikflasche/Dose). Preis bleibt ohne Pfand |
 | Finanzplan-Werte ändern (Szenarien, Kosten, Gewichtung) | `finanzen.js` | Zahlen anpassen; der Tab „Finanzen“ rechnet automatisch neu. Zum Ausprobieren gehen die wichtigsten Werte auch direkt im Tab |
 | Angebot starten / beenden | Betreiber → Sortiment | In der Spalte „Angebot“ einen günstigeren Preis eintragen; Feld leeren beendet es |
-| Produktfoto statt Icon | `data.js` | beim Produkt `bild: 'name.png'` ergänzen |
+| Foto im Produkt-Detail statt Icon | `data.js` | beim Produkt `bild: 'name.png'` ergänzen (die Karten zeigen den Nährwert) |
 | Automat / Standort hinzufügen | `data.js` | Block in `PICKD_AUTOMATEN` kopieren, Koordinaten von openstreetmap.org |
 | App-Icon (Homescreen) tauschen | `icons/` | Dateien mit gleichem Namen ersetzen, dann in `index.html`, `betreiber.html` und `manifest.webmanifest` überall `?v=2` → `?v=3` |
 | Sortiment eines Automaten | `data.js` | Liste `sortiment: [...]` (oder live im Betreiber-Bereich) |
@@ -46,8 +46,8 @@ Nach jeder Änderung die Seite im Browser neu laden.
 
 ## Offene Punkte
 - Logo: Kopfzeile (`pickd-zeichen.png`), Login und App-Icons zeigen jetzt das **offizielle** PICKD-Zeichen, freigestellt aus Lucas Logo. Eine Vektordatei (SVG) von Luca wäre noch schärfer.
-- **Sortiment (17.11.):** 38 Produkte laut Team-Liste, jeder Automat 30. Ausnahme: Die HAK (geplanter Pilotautomat) hat seit 31.12. die 13 Produkte aus dem Businessplan. Kinder Bueno und Soletti sind raus. Bei den **21 neuen Produkten fehlen noch Preis, Einkauf und Nährwerte** → Kunden sehen „Preis folgt“ / „Nährwerte folgen“, sie werden noch nicht „verkauft“. Preise kann man auch im Betreiber-Bereich unter Sortiment eintragen (nur zum Ausprobieren, im Browser gespeichert). „High Protein“ bekommen sie vorerst nur, wenn es im Produktnamen steht.
-- Nährwerte mit ⚠ sind Richt-/Schätzwerte (`geprueft: false` in `data.js`): Trockenfrüchte-Mix (Sorte festlegen), Rice Up, Risbellis, Skyr Heidelbeere, Sandwich (hängt vom Bäcker ab). Im Web gibt es dazu nur Nutzer-Datenbanken → **Werte von der Packung abschreiben**. Coca-Cola Zero und Red Bull sind seit 03.11. geprüft.
+- **Sortiment (17.11.):** 38 Produkte laut Team-Liste, jeder Automat 30. Ausnahme: Die HAK (geplanter Pilotautomat) hat seit 31.12. die 13 Produkte aus dem Businessplan. Kinder Bueno und Soletti sind raus. Bei den **21 neuen Produkten fehlen noch Preis und Einkauf** → Kunden sehen „Preis folgt“, sie werden noch nicht „verkauft“. Preise kann man auch im Betreiber-Bereich unter Sortiment eintragen (nur zum Ausprobieren, im Browser gespeichert).
+- Nährwerte mit ⚠ sind Richt-/Schätzwerte (`geprueft: false` in `data.js`): an der HAK Trockenfrüchte-Mix (Sorte festlegen), Rice Up und Skyr Heidelbeere; dazu Rice Krispies, Babybel, Milsani-Käse, Cottage Cheese, nöm Skyr Vanille, Spar Joghurt, Emmi Latte, drei Milbona-Produkte und das Sandwich (hängt vom Bäcker ab). Im Web gibt es dazu nur Nutzer-Datenbanken oder widersprüchliche Angaben → **Werte von der Packung abschreiben**. Die Quelle steht bei jedem Produkt in `data.js`. Coca-Cola Zero und Red Bull sind seit 03.11. geprüft.
 - „Red Bull Sugarfree Cherry“ aus der Produkttabelle als normales „Red Bull Sugarfree“ eingetragen.
 - ✅ Erledigt: Produktsuche, Favoriten (im Produkt-Detail, Filter „Favoriten“) und „Nächster Automat“ per GPS.
   - Der Standort funktioniert nur über `https://` (z.B. GitHub Pages) oder `localhost`, nicht beim Öffnen per Doppelklick.

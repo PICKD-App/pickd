@@ -52,6 +52,18 @@
       : `<div class="produkt-bild" aria-hidden="true">${S.icon(p.kategorie)}</div>`;
   };
 
+  // Kopf der Produkt-Karte: wichtigster Nährwert pro Packung (ohne Nährwerte: Foto oder Icon)
+  S.kernwertHtml = function (p) {
+    const n = p.naehrwerte;
+    if (!n) return S.produktBild(p);
+    const f = p.portion / 100;
+    const [wert, text] = p.kategorie === 'Getränk' ? [S.zahl(n.zucker * f, 1) + ' g', 'Zucker']
+      : p.kategorie === 'Snack' ? [String(Math.round(n.kcal * f)), 'kcal']
+        : [S.zahl(n.eiweiss * f, 1) + ' g', 'Eiweiß'];
+    const hinweis = p.geprueft ? '' : ' <span title="Richtwert" aria-hidden="true">⚠\uFE0E</span><span class="sr-only">(Richtwert)</span>';
+    return `<div class="kernwert"><b>${wert}</b><span>${text}${hinweis}</span></div>`;
+  };
+
   S.labelsHtml = function (p) {
     const angebot = p.angebot ? '<span class="label angebot">Angebot</span>' : '';
     return `<div class="labels">${angebot}${S.labels(p).map(l => `<span class="label ${l.key}">${l.text}</span>`).join('')}</div>`;

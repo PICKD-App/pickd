@@ -235,7 +235,7 @@
           const n = S.bestand(a.id, p.id);
           return `<button class="box produkt-karte ${n ? '' : 'leer'}" data-produkt="${p.id}">
             ${S.istFavorit(p.id) ? '<span class="favorit-stern" title="Favorit">' + S.icon('stern', 'voll') + '</span>' : ''}
-            ${S.produktBild(p)}
+            ${S.kernwertHtml(p)}
             <div class="name">${S.esc(p.name)}</div>
             <div class="portion">${S.portionText(p)}</div>
             ${S.labelsHtml(p)}
@@ -243,6 +243,7 @@
           </button>`;
         }).join('') + '</div>';
     });
+    if (html) html += '<p class="kernwert-hinweis">Große Zahl: Wert pro Packung. ⚠\uFE0E Richtwert, noch nicht geprüft.</p>';
     document.getElementById('automat-produkte').innerHTML = html ||
       `<div class="box leer-hinweis">Kein Produkt in diesem Automaten passt zu ${suche ? 'deiner Suche' + (aktiveFilter.length ? ' und deinen Filtern' : '') : 'deinen Filtern'}.</div>`;
 

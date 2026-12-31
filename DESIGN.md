@@ -57,7 +57,7 @@ Manrope (Google Fonts), Ersatz: Segoe UI / System. Grundgröße 15 px.
 | **Kopfzeile** | Dark Green, Logo-Zeichen + „PICKD.“ + Slogan links, runde Umriss-Knöpfe rechts. Auf dem Handy kürzere Beschriftungen („Kunden“ statt „Kunden-Ansicht“). |
 | **Filter-Chips** | Ganz rund, weiß mit Rand; aktiv = Lime. Am Desktop umbrechend, am Handy eine Zeile zum Wischen. |
 | **Automaten-Karte** | Typ-Icon links, Name, Typ · Adresse, Ampel-Zeile, Pfeil rechts. Mit Standort: Entfernung fett vorne, nächster Automat mit Lime-Rand. |
-| **Produkt-Karte** | Foto oder Kategorie-Icon, Name, Menge, Labels, unten Preis (+ Pfand / alter Preis) und Ampel-Plakette. Ausverkauft: Fläche Off White, Bild grau, Schrift leise, Labels bleiben farbig. |
+| **Produkt-Karte** | Oben groß der wichtigste Nährwert pro Packung (Getränke: Zucker, Snacks: kcal, Riegel und Gekühltes: Eiweiß; Richtwerte mit ⚠), Name, Menge, Labels, unten Preis (+ Pfand / alter Preis) und Ampel-Plakette. Keine Produktfotos; ohne Nährwerte steht das Kategorie-Icon. Ausverkauft: Fläche Off White, Zahl grau, Schrift leise, Labels bleiben farbig. |
 | **Preis** | Angebot: alter Preis klein durchgestrichen darüber, neuer Preis fett. Pfand klein darunter („+ € 0,25 Pfand“), Preis selbst immer ohne Pfand. |
 | **Produkt-Detail** | Dialog, Nährwert-Tabelle pro 100 g/ml und pro Packung, Energie und Eiweiß fett. Ungeprüfte Werte mit ⚠ und „(Richtwert)“. |
 | **Knöpfe** | Haupt: Dark Green gefüllt. Leise: Hellgrün mit grüner Schrift. Klein: 13 px. |
