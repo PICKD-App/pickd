@@ -49,8 +49,8 @@
   /* ---------- Filter ---------- */
   function filterZeichnen() {
     document.querySelectorAll('[data-filterleiste]').forEach(leiste => {
-      leiste.innerHTML = S.FILTER.concat({ key: 'angebot', text: 'Angebote', emoji: '🏷️' }, { key: 'favorit', text: 'Favoriten', emoji: '⭐' }).map(f =>
-        `<button class="chip" data-filter="${f.key}" aria-pressed="${aktiveFilter.includes(f.key)}">${f.emoji} ${f.text}</button>`
+      leiste.innerHTML = S.FILTER.concat({ key: 'angebot', text: 'Angebote' }, { key: 'favorit', text: 'Favoriten' }).map(f =>
+        `<button class="chip" data-filter="${f.key}" aria-pressed="${aktiveFilter.includes(f.key)}">${f.text}</button>`
       ).join('') + (aktiveFilter.length ? '<button class="chip chip-leeren" data-filter-leeren>Filter löschen</button>' : '');
     });
   }
@@ -112,7 +112,7 @@
     const gedimmt = filterAktiv() && !z.passend;
     return L.divIcon({
       className: 'pin-huelle',
-      html: `<div class="pin ${gedimmt ? 'gedimmt' : ''}"><span>${S.typen[a.typ].emoji}</span><b>${zahl}</b></div>`,
+      html: `<div class="pin ${gedimmt ? 'gedimmt' : ''}"><span>${S.icon(a.typ)}</span><b>${zahl}</b></div>`,
       iconSize: [44, 44], iconAnchor: [22, 50]
     });
   }
@@ -148,7 +148,7 @@
         ? `<div class="ampel"><span><i class="punkt ${z.passend ? 'ok' : 'leer'}"></i>${z.passend} passende${z.passend === 1 ? 's' : ''} Produkt${z.passend === 1 ? '' : 'e'} verfügbar</span></div>`
         : `<div class="ampel"><span><i class="punkt ok"></i>${z.ok} verfügbar</span>${z.fast ? `<span><i class="punkt fast"></i>${z.fast} fast leer</span>` : ''}${z.leer ? `<span><i class="punkt leer"></i>${z.leer} ausverkauft</span>` : ''}</div>`;
       return `<a class="box automat-karte ${gedimmt ? 'gedimmt' : ''} ${istNaechster ? 'naechster' : ''}" href="#/automat/${a.id}" style="text-decoration:none">
-        <div class="typ-icon">${typ.emoji}</div>
+        <div class="typ-icon">${S.icon(a.typ)}</div>
         <div><div class="titel">${S.esc(a.name)}</div><div class="info">${entfernung}${typ.name} · ${S.esc(a.adresse)}</div>${zeile}</div>
         <span class="pfeil">›</span></a>`;
     }).join('');
@@ -213,14 +213,14 @@
 
     document.getElementById('automat-kopf').innerHTML = `
       <div class="box automat-kopf">
-        <div class="typ-icon">${typ.emoji}</div>
+        <div class="typ-icon">${S.icon(a.typ)}</div>
         <div>
           <h1>${S.esc(a.name)}</h1>
           <div class="info">${typ.name} · ${S.esc(a.adresse)}</div>
           <div class="info">${S.esc(a.beschreibung || '')}</div>
           <div class="ampel"><span><i class="punkt ok"></i>${z.ok} verfügbar</span><span><i class="punkt fast"></i>${z.fast} fast leer</span><span><i class="punkt leer"></i>${z.leer} ausverkauft</span></div>
         </div>
-        <div class="aktionen"><a class="knopf leise" href="${route}" target="_blank" rel="noopener">🧭 Route</a></div>
+        <div class="aktionen"><a class="knopf leise" href="${route}" target="_blank" rel="noopener">${S.icon('route')} Route</a></div>
       </div>`;
 
     // Produkte nach Kategorie gruppieren, verfügbare zuerst
@@ -234,7 +234,7 @@
         liste.map(p => {
           const n = S.bestand(a.id, p.id);
           return `<button class="box produkt-karte ${n ? '' : 'leer'}" data-produkt="${p.id}">
-            ${S.istFavorit(p.id) ? '<span class="favorit-stern" title="Favorit">⭐</span>' : ''}
+            ${S.istFavorit(p.id) ? '<span class="favorit-stern" title="Favorit">' + S.icon('stern', 'voll') + '</span>' : ''}
             ${S.produktBild(p)}
             <div class="name">${S.esc(p.name)}</div>
             <div class="portion">${S.portionText(p)}</div>
@@ -254,7 +254,7 @@
     const liste = S.wuensche(a.id);
     document.getElementById('automat-wuensche').innerHTML = `
       <section class="box wuensche">
-        <h2>💡 Produktwünsche</h2>
+        <h2>Produktwünsche</h2>
         <p class="unterzeile">Was fehlt dir hier? Wünsch dir ein Produkt oder unterstütze die Wünsche anderer – die beliebtesten kommen ins Sortiment.</p>
         <form class="wunsch-form" id="wunsch-form">
           <input class="eingabe" id="wunsch-eingabe" aria-label="Produktwunsch" maxlength="60" placeholder="z.B. Proteinshake Vanille" autocomplete="off" required>
@@ -263,7 +263,7 @@
         <ul class="wunsch-liste">
           ${liste.length ? liste.map(w => `
             <li class="wunsch"><span class="text">${S.esc(w.text)}</span>
-              <button class="like" data-like="${w.id}" aria-pressed="${S.wunschGeliked(w.id)}" title="Will ich auch">👍 ${w.likes}</button></li>`).join('')
+              <button class="like" data-like="${w.id}" aria-pressed="${S.wunschGeliked(w.id)}" title="Will ich auch">${S.icon('daumen')} ${w.likes}</button></li>`).join('')
             : '<li class="leer-hinweis" style="padding:8px">Noch keine Wünsche – sei die/der Erste!</li>'}
         </ul>
       </section>`;
@@ -296,7 +296,7 @@
         ${S.produktBild(p)}
         <div><h2>${S.esc(p.name)}</h2>
           <div class="info" style="color:var(--farbe-text-leise)">${S.portionText(p)} · ${S.preisHtml(p)}</div>
-          <button class="knopf leise klein favorit-knopf" data-favorit="${p.id}" aria-pressed="${S.istFavorit(id)}">${S.istFavorit(id) ? '⭐ Favorit' : '☆ Als Favorit merken'}</button>
+          <button class="knopf leise klein favorit-knopf" data-favorit="${p.id}" aria-pressed="${S.istFavorit(id)}">${S.istFavorit(id) ? S.icon('stern', 'voll') + ' Favorit' : S.icon('stern') + ' Als Favorit merken'}</button>
           ${hier != null ? `<div style="margin-top:6px">${S.statusHtml(hier)} <span style="font-size:12.5px;color:var(--farbe-text-leise)">${hier ? 'noch ' + hier + ' Stück hier' : ''}</span></div>` : ''}
         </div>
       </div>
@@ -312,7 +312,7 @@
       : `<p class="nw-folgen">Nährwerte folgen – das Produkt ist neu im Sortiment.${p.highProteinLautHersteller ? ' „High Protein“ laut Hersteller.' : ''}</p>`}
       ${andere.length ? `<h3>${aktuellerAutomat ? 'Auch erhältlich in' : 'Erhältlich in'}</h3>
         <ul class="verfuegbar-liste">${andere.map(a => `
-          <li><a href="#/automat/${a.id}" data-dialog-schliessen>${S.typen[a.typ].emoji} ${S.esc(a.name)} ${S.statusHtml(S.bestand(a.id, id))}</a></li>`).join('')}
+          <li><a href="#/automat/${a.id}" data-dialog-schliessen><span>${S.esc(a.name)}</span> ${S.statusHtml(S.bestand(a.id, id))}</a></li>`).join('')}
         </ul>` : ''}`;
     const dialog = document.getElementById('produkt-dialog');
     if (!dialog.open) dialog.showModal();

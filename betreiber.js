@@ -98,14 +98,14 @@
 
       <div class="box abschnitt">
         <div class="abschnitt-kopf"><h2>Automaten</h2>
-          <button class="knopf leise klein" id="simulieren" title="Für die Präsentation: ein zufälliger Kauf passiert">🎲 Verkauf simulieren</button></div>
+          <button class="knopf leise klein" id="simulieren" title="Für die Präsentation: ein zufälliger Kauf passiert">Verkauf simulieren</button></div>
         <div class="tabelle-huelle" tabindex="0" role="region" aria-label="Tabelle, seitlich scrollbar"><table class="tabelle">
           <thead><tr><th>Standort</th><th class="zahl">Verkäufe heute</th><th class="zahl">Umsatz heute</th><th>Füllstand</th><th>Warnungen</th></tr></thead>
           <tbody>${S.alleAutomaten().map(a => {
             const k = kennzahlen(S.verkaeufe(heuteStart(), null, a.id));
             const b = bestandsInfo(a.id);
             const st = b.leer ? 'leer' : b.fast ? 'fast' : 'ok';
-            return `<tr><td>${S.typen[a.typ].emoji} ${S.esc(a.name)}</td><td class="zahl">${k.stueck}</td><td class="zahl">${S.euro(k.umsatz)}</td>
+            return `<tr><td>${S.esc(a.name)}</td><td class="zahl">${k.stueck}</td><td class="zahl">${S.euro(k.umsatz)}</td>
               <td><div style="display:flex;gap:8px;align-items:center">${fuellBalken(b.prozent, st)}<span class="klein leise">${b.prozent}%</span></div></td>
               <td>${b.leer ? `<span class="status leer">${b.leer} leer</span> ` : ''}${b.fast ? `<span class="status fast">${b.fast} fast leer</span>` : ''}${!b.leer && !b.fast ? '<span class="status ok">alles ok</span>' : ''}</td></tr>`;
           }).join('')}</tbody>
@@ -113,10 +113,10 @@
       </div>
 
       <div class="box abschnitt">
-        <div class="abschnitt-kopf"><h2>💡 Top-Produktwünsche der Kunden</h2></div>
+        <div class="abschnitt-kopf"><h2>Top-Produktwünsche der Kunden</h2></div>
         ${top.length ? `<div class="hbalken">${top.map(w => `
           <div class="zeile"><span class="name" title="${S.esc(w.text)}">${S.esc(w.text)} <span class="leise klein">· ${S.esc((S.automat(w.automat) || { name: 'unbekannt' }).name)}</span></span>
-          <div class="spur"><i style="width:${w.likes / top[0].likes * 100}%"></i></div><span class="zahl">${w.likes} 👍</span></div>`).join('')}</div>`
+          <div class="spur"><i style="width:${w.likes / top[0].likes * 100}%"></i></div><span class="zahl">${w.likes} ${S.icon('daumen')}</span></div>`).join('')}</div>`
           : '<p class="leise">Noch keine Wünsche.</p>'}
       </div>`;
 
@@ -139,30 +139,30 @@
 
     ziel.innerHTML = `
       <div class="box abschnitt">
-        <div class="abschnitt-kopf"><h2>🚚 Nachfüll-Liste</h2>
+        <div class="abschnitt-kopf"><h2>Nachfüll-Liste</h2>
           <button class="knopf klein" id="alle-fuellen" ${packListe.length ? '' : 'disabled'}>Alle Automaten auffüllen</button></div>
         <p class="leise klein" style="margin-top:-6px">Alle Produkte unter ${S.config.fastLeerGrenze} Stück werden auf ${kap} Stück aufgefüllt.</p>
         ${packListe.length ? `<ul class="packliste">${packListe.map(([id, n]) => {
           const p = S.produkt(id);
-          return `<li><span>${p.emoji} ${S.esc(p.name)}</span><strong>${n} Stück</strong></li>`;
-        }).join('')}</ul>` : '<p class="leise">Alles voll – nichts zu tun. 🎉</p>'}
+          return `<li><span>${S.esc(p.name)}</span><strong>${n} Stück</strong></li>`;
+        }).join('')}</ul>` : '<p class="leise">Alles voll – nichts zu tun.</p>'}
       </div>
       ${S.alleAutomaten().map(a => {
         const b = bestandsInfo(a.id);
         const zeilen = S.sortiment(a.id).map(id => ({ p: S.produkt(id), n: S.bestand(a.id, id) }))
           .sort((x, y) => x.n - y.n);
         return `<div class="box abschnitt">
-          <div class="abschnitt-kopf"><h2>${S.typen[a.typ].emoji} ${S.esc(a.name)}</h2>
+          <div class="abschnitt-kopf"><h2>${S.esc(a.name)}</h2>
             <div style="display:flex;gap:8px;align-items:center"><span class="klein leise">${b.prozent}% voll</span>
             <button class="knopf leise klein" data-fuellen="${a.id}" ${b.fast || b.leer || b.prozent < 100 ? '' : 'disabled'}>Nachfüllen</button></div></div>
-          ${zeilen.map(({ p, n }) => `<div class="bestand-zeile"><span>${p.emoji}</span><span>${S.esc(p.name)}</span>
+          ${zeilen.map(({ p, n }) => `<div class="bestand-zeile"><span>${S.esc(p.name)}</span>
             ${fuellBalken(Math.round(n / kap * 100), S.status(n))}<span class="anz">${n}/${kap}</span>${S.statusHtml(n)}</div>`).join('')}
         </div>`;
       }).join('')}`;
 
-    document.getElementById('alle-fuellen').addEventListener('click', () => { S.allesNachfuellen(); meldung('Alle Automaten aufgefüllt ✔'); });
+    document.getElementById('alle-fuellen').addEventListener('click', () => { S.allesNachfuellen(); meldung('Alle Automaten aufgefüllt'); });
     ziel.querySelectorAll('[data-fuellen]').forEach(btn => btn.addEventListener('click', () => {
-      S.nachfuellen(btn.dataset.fuellen); meldung(S.automat(btn.dataset.fuellen).name + ' aufgefüllt ✔');
+      S.nachfuellen(btn.dataset.fuellen); meldung(S.automat(btn.dataset.fuellen).name + ' aufgefüllt');
     }));
   }
 
@@ -232,7 +232,7 @@
         <div class="box abschnitt">
           <h2 style="margin-bottom:12px">Umsatz pro Automat</h2>
           <div class="hbalken">${proAutomat.map(({ a, k }) => `
-            <div class="zeile"><span class="name">${S.typen[a.typ].emoji} ${S.esc(a.name)}</span>
+            <div class="zeile"><span class="name">${S.esc(a.name)}</span>
             <div class="spur"><i style="width:${k.umsatz / maxAutomat * 100}%"></i></div><span class="zahl">${S.euro(k.umsatz)}</span></div>`).join('')}
           </div>
         </div>
@@ -240,7 +240,7 @@
           <h2 style="margin-bottom:12px">Top 10 Produkte</h2>
           <div class="hbalken">${topProdukte.map(([id, n]) => {
             const p = S.produkt(id);
-            return `<div class="zeile"><span class="name" title="${S.esc(p.name)}">${p.emoji} ${S.esc(p.name)}</span>
+            return `<div class="zeile"><span class="name" title="${S.esc(p.name)}">${S.esc(p.name)}</span>
               <div class="spur"><i style="width:${n / maxProdukt * 100}%"></i></div><span class="zahl">${n} Stk</span></div>`;
           }).join('')}</div>
         </div>
@@ -265,17 +265,17 @@
     ziel.innerHTML = `
       <div class="box abschnitt">
         <div class="abschnitt-kopf"><h2>Sortiment & Preise</h2>
-          <button class="knopf leise klein" id="zuruecksetzen">↺ Demo zurücksetzen</button></div>
+          <button class="knopf leise klein" id="zuruecksetzen">Demo zurücksetzen</button></div>
         <p class="leise klein" style="margin-top:-6px">Preis ändern = sofort auf der Kunden-Seite sichtbar. Angebotspreis eintragen = Produkt wird als „Angebot“ markiert (Feld leeren beendet es). Häkchen = Produkt ist in diesem Automaten.
           Neu hinzugefügte Produkte sind zuerst leer und müssen nachgefüllt werden.</p>
         <div class="tabelle-huelle" tabindex="0" role="region" aria-label="Tabelle, seitlich scrollbar"><table class="tabelle">
           <thead><tr><th>Produkt</th><th class="zahl">Einkauf netto</th><th class="zahl">Verkauf brutto</th><th class="zahl" title="Angebotspreis – leer lassen für kein Angebot">Angebot</th><th class="zahl">Gewinn/Stk</th><th class="zahl">Marge</th>
-            ${automaten.map(a => `<th class="mitte" title="${S.esc(a.name)}">${S.typen[a.typ].emoji}<br><span class="klein">${S.esc(a.name.replace(' St. Pölten', ''))}</span></th>`).join('')}</tr></thead>
+            ${automaten.map(a => `<th class="mitte" title="${S.esc(a.name)}"><span class="klein">${S.esc(a.name.replace(' St. Pölten', ''))}</span></th>`).join('')}</tr></thead>
           <tbody>${S.alleProdukte().map(p => {
             const gewinn = S.gewinnProStueck(p);
             const marge = gewinn == null ? null : gewinn / (p.preis / (1 + p.ust));
             const geaendert = p.normalPreis != null && (p.originalPreis == null || Math.abs(p.normalPreis - p.originalPreis) > 0.001);
-            return `<tr><td>${p.emoji} ${S.esc(p.name)}<br><span class="klein leise">${S.portionText(p)} · ${S.esc(p.lieferant)}</span></td>
+            return `<tr><td>${S.esc(p.name)}<br><span class="klein leise">${S.portionText(p)} · ${S.esc(p.lieferant)}</span></td>
               <td class="zahl">${p.einkauf == null ? '<span class="leise">offen</span>' : S.euro(p.einkauf)}</td>
               <td class="zahl"><input type="number" step="0.05" min="0.1" value="${p.normalPreis == null ? '' : p.normalPreis.toFixed(2)}" placeholder="folgt" data-preis="${p.id}" class="${geaendert ? 'geaendert' : ''}" aria-label="Preis ${S.esc(p.name)}"></td>
               <td class="zahl"><input type="number" step="0.05" min="0.1" value="${p.angebot ? p.preis.toFixed(2) : ''}" placeholder="–" data-angebot="${p.id}" class="${p.angebot ? 'geaendert' : ''}" aria-label="Angebotspreis ${S.esc(p.name)}" ${p.normalPreis == null ? 'disabled' : ''}></td>
@@ -365,7 +365,7 @@
     ziel.innerHTML = `
       <div class="box abschnitt">
         <div class="abschnitt-kopf"><h2>Finanzplan Pilotautomat Schule</h2>
-          ${geaendert ? '<button class="knopf leise klein" id="finanz-zurueck">↺ Excel-Werte</button>' : ''}</div>
+          ${geaendert ? '<button class="knopf leise klein" id="finanz-zurueck">Excel-Werte</button>' : ''}</div>
         <p class="leise klein" style="margin-top:-6px">Zitzmann AZ500 an einer Schule · 1. Geschäftsjahr · alle Beträge netto · gleiche Formeln wie <code>${S.esc(plan.quelle)}</code>${geaendert ? ' · <strong>Annahmen geändert (nur zum Ausprobieren)</strong>' : ''}</p>
         <p class="fazit ${alleMinus ? 'warnung' : ''}">${fazit}</p>
       </div>

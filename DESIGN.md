@@ -57,11 +57,11 @@ Manrope (Google Fonts), Ersatz: Segoe UI / System. Grundgröße 15 px.
 | **Kopfzeile** | Dark Green, Logo-Zeichen + „PICKD.“ + Slogan links, runde Umriss-Knöpfe rechts. Auf dem Handy kürzere Beschriftungen („Kunden“ statt „Kunden-Ansicht“). |
 | **Filter-Chips** | Ganz rund, weiß mit Rand; aktiv = Lime. Am Desktop umbrechend, am Handy eine Zeile zum Wischen. |
 | **Automaten-Karte** | Typ-Icon links, Name, Typ · Adresse, Ampel-Zeile, Pfeil rechts. Mit Standort: Entfernung fett vorne, nächster Automat mit Lime-Rand. |
-| **Produkt-Karte** | Bild/Emoji, Name, Menge, Labels, unten Preis (+ Pfand / alter Preis) und Ampel-Plakette. Ausverkauft: Fläche Off White, Bild grau, Schrift leise, Labels bleiben farbig. |
+| **Produkt-Karte** | Foto oder Kategorie-Icon, Name, Menge, Labels, unten Preis (+ Pfand / alter Preis) und Ampel-Plakette. Ausverkauft: Fläche Off White, Bild grau, Schrift leise, Labels bleiben farbig. |
 | **Preis** | Angebot: alter Preis klein durchgestrichen darüber, neuer Preis fett. Pfand klein darunter („+ € 0,25 Pfand“), Preis selbst immer ohne Pfand. |
 | **Produkt-Detail** | Dialog, Nährwert-Tabelle pro 100 g/ml und pro Packung, Energie und Eiweiß fett. Ungeprüfte Werte mit ⚠ und „(Richtwert)“. |
 | **Knöpfe** | Haupt: Dark Green gefüllt. Leise: Hellgrün mit grüner Schrift. Klein: 13 px. |
-| **Karten-Pins** | Tropfen in Dark Green mit weißem Rand, Typ-Emoji, Lime-Zahl = verfügbare (oder passende) Produkte. Gedimmt = grau. |
+| **Karten-Pins** | Tropfen in Dark Green mit weißem Rand, Typ-Icon, Lime-Zahl = verfügbare (oder passende) Produkte. Gedimmt = grau. |
 | **Betreiber-Tabellen** | Seitlich scrollbar auf schmalen Schirmen, Zahlen rechtsbündig, geänderte Felder leicht Lime hinterlegt. |
 | **Meldung (Toast)** | Unten mittig, dunkel, 3 Sekunden. |
 
@@ -75,10 +75,11 @@ Manrope (Google Fonts), Ersatz: Segoe UI / System. Grundgröße 15 px.
 ## Barrierefreiheit
 - Kontrast Text ≥ 4,5:1 (geprüft mit axe-core, 03.11.2026: keine Verstöße auf Kunden-Seite und Betreiber-Bereich, Handy und Desktop).
 - Jede Seite hat eine h1 (bei Bedarf nur für Screenreader), Eingaben und Auswahlfelder haben Beschriftungen.
-- Emojis sind Schmuck; die Bedeutung steht immer auch als Text daneben.
+- Icons sind Schmuck; die Bedeutung steht immer auch als Text daneben.
 
 ## Nicht tun
 - Keine neuen Farben außerhalb von `theme.css`, keine zweite Schriftart.
 - Kein Lime als große Fläche oder als Textfarbe auf Hell.
 - Keine Verläufe, Glas-Effekte oder Animationen nur zur Deko.
+- Keine Emojis in der Oberfläche. Icons nur für Standorttyp, Produktkategorie, Route, Favorit und Like (`S.icon` in `gemeinsam.js`, Lucide, einfarbig). Filter, Tabs und Überschriften sind reiner Text.
 - Ampel nicht nur über Farbe, Preise nicht mit Pfand vermischen, ⚠ bei Richtwerten nie entfernen.

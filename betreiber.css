@@ -84,10 +84,10 @@ code { background: var(--farbe-primaer-hell); padding: 1px 5px; border-radius: 4
   .kopf-link { padding-inline: 8px; font-size: 12px; }
 }
 
-.bestand-zeile { display: grid; grid-template-columns: 28px 1fr 90px 54px auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--farbe-rand); font-size: 14px; }
+.bestand-zeile { display: grid; grid-template-columns: 1fr 90px 54px auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--farbe-rand); font-size: 14px; }
 .bestand-zeile:last-child { border-bottom: none; }
 .bestand-zeile .anz { text-align: right; font-variant-numeric: tabular-nums; color: var(--farbe-text-leise); }
-@media (max-width: 480px) { .bestand-zeile { grid-template-columns: 24px 1fr 60px 44px; } .bestand-zeile .status { display: none; } }
+@media (max-width: 480px) { .bestand-zeile { grid-template-columns: 1fr 60px 44px; } .bestand-zeile .status { display: none; } }
 
 .packliste { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .packliste li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; background: var(--farbe-hintergrund); border-radius: 6px; }

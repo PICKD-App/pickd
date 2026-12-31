@@ -9,7 +9,7 @@ Gehört zu [[PICKD App]]. Kunden-Seite: `index.html` · Betreiber-Bereich: `betr
 ## Öffnen
 - `index.html` per Doppelklick im Browser öffnen (Internet nötig für Karte & Schrift).
 - Betreiber-Bereich: oben rechts auf „Betreiber“. Das Demo-Passwort steht in `config.js`.
-- Bestand, Verkäufe und Wünsche werden **simuliert** und im Browser gespeichert. Mit „↺ Demo zurücksetzen“ (Betreiber → Sortiment) geht alles auf Anfang.
+- Bestand, Verkäufe und Wünsche werden **simuliert** und im Browser gespeichert. Mit „Demo zurücksetzen“ (Betreiber → Sortiment) geht alles auf Anfang.
 
 ## Was ändere ich wo?
 
@@ -24,7 +24,7 @@ Gehört zu [[PICKD App]]. Kunden-Seite: `index.html` · Betreiber-Bereich: `betr
 | Pfand bei einem Getränk | `data.js` | beim Produkt `pfand: 0.25` (Plastikflasche/Dose). Preis bleibt ohne Pfand |
 | Finanzplan-Werte ändern (Szenarien, Kosten, Gewichtung) | `finanzen.js` | Zahlen anpassen; der Tab „Finanzen“ rechnet automatisch neu. Zum Ausprobieren gehen die wichtigsten Werte auch direkt im Tab |
 | Angebot starten / beenden | Betreiber → Sortiment | In der Spalte „Angebot“ einen günstigeren Preis eintragen; Feld leeren beendet es |
-| Produktfoto statt Emoji | `data.js` | beim Produkt `bild: 'name.png'` ergänzen |
+| Produktfoto statt Icon | `data.js` | beim Produkt `bild: 'name.png'` ergänzen |
 | Automat / Standort hinzufügen | `data.js` | Block in `PICKD_AUTOMATEN` kopieren, Koordinaten von openstreetmap.org |
 | App-Icon (Homescreen) tauschen | `icons/` | Dateien mit gleichem Namen ersetzen, dann in `index.html`, `betreiber.html` und `manifest.webmanifest` überall `?v=2` → `?v=3` |
 | Sortiment eines Automaten | `data.js` | Liste `sortiment: [...]` (oder live im Betreiber-Bereich) |
@@ -49,8 +49,8 @@ Nach jeder Änderung die Seite im Browser neu laden.
 - **Sortiment (17.11.):** 38 Produkte laut Team-Liste, jeder Automat 30. Ausnahme: Die HAK (geplanter Pilotautomat) hat seit 31.12. die 13 Produkte aus dem Businessplan. Kinder Bueno und Soletti sind raus. Bei den **21 neuen Produkten fehlen noch Preis, Einkauf und Nährwerte** → Kunden sehen „Preis folgt“ / „Nährwerte folgen“, sie werden noch nicht „verkauft“. Preise kann man auch im Betreiber-Bereich unter Sortiment eintragen (nur zum Ausprobieren, im Browser gespeichert). „High Protein“ bekommen sie vorerst nur, wenn es im Produktnamen steht.
 - Nährwerte mit ⚠ sind Richt-/Schätzwerte (`geprueft: false` in `data.js`): Trockenfrüchte-Mix (Sorte festlegen), Rice Up, Risbellis, Skyr Heidelbeere, Sandwich (hängt vom Bäcker ab). Im Web gibt es dazu nur Nutzer-Datenbanken → **Werte von der Packung abschreiben**. Coca-Cola Zero und Red Bull sind seit 03.11. geprüft.
 - „Red Bull Sugarfree Cherry“ aus der Produkttabelle als normales „Red Bull Sugarfree“ eingetragen.
-- ✅ Erledigt: Produktsuche, Favoriten (⭐ im Produkt-Detail, Filter „Favoriten“) und „📍 Nächster Automat“ per GPS.
+- ✅ Erledigt: Produktsuche, Favoriten (im Produkt-Detail, Filter „Favoriten“) und „Nächster Automat“ per GPS.
   - Der Standort funktioniert nur über `https://` (z.B. GitHub Pages) oder `localhost`, nicht beim Öffnen per Doppelklick.
   - Favoriten werden nur im jeweiligen Browser gespeichert.
-- ✅ Erledigt (03.11.): Angebote (Betreiber trägt Angebotspreis ein, Kunden sehen „Angebot“, alten Preis durchgestrichen und den Filter „🏷️ Angebote“; Demo: MORE Riegel und Skyr Natur) und Pfand-Hinweis bei Getränken.
+- ✅ Erledigt (03.11.): Angebote (Betreiber trägt Angebotspreis ein, Kunden sehen „Angebot“, alten Preis durchgestrichen und den Filter „Angebote“; Demo: MORE Riegel und Skyr Natur) und Pfand-Hinweis bei Getränken.
 - Umfrage: ausgewertet (167 Antworten, siehe `PRODUCT.md`), wird in der App bewusst nicht gezeigt. Mockup/Handy-App-Navigation ganz am Schluss.

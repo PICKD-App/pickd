@@ -144,7 +144,7 @@ a { color: var(--farbe-primaer); }
   position: relative; width: 44px; height: 44px; border-radius: 50% 50% 50% 4px;
   transform: rotate(-45deg); background: var(--farbe-primaer);
   border: 3px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,.3);
-  display: grid; place-items: center;
+  display: grid; place-items: center; color: #fff;
 }
 .pin > span { transform: rotate(45deg); font-size: 19px; }
 .pin > b {
@@ -155,7 +155,7 @@ a { color: var(--farbe-primaer); }
 }
 /* Pilotautomat (HAK) hervorheben. Wechselt der Pilotstandort, hier Name und Adresse anpassen */
 .pin-huelle[title="HAK St. Pölten"] { z-index: 900 !important; }
-.pin-huelle[title="HAK St. Pölten"] .pin:not(.gedimmt) { background: var(--farbe-akzent); border-color: var(--farbe-primaer); }
+.pin-huelle[title="HAK St. Pölten"] .pin:not(.gedimmt) { background: var(--farbe-akzent); border-color: var(--farbe-primaer); color: var(--farbe-akzent-text); }
 .pin-huelle[title="HAK St. Pölten"] .pin:not(.gedimmt) > b { background: var(--farbe-primaer); color: var(--farbe-akzent); }
 .automat-karte[href="#/automat/hak"] .titel::after {
   content: "Pilotautomat"; display: inline-block; margin-left: 8px; padding: 2px 7px; border-radius: 6px;
@@ -198,6 +198,9 @@ a { color: var(--farbe-primaer); }
   .automat-kopf .punkt { width: 7px; height: 7px; }
 }
 @media (max-width: 350px) { .automat-kopf .ampel { margin-left: -46px; margin-top: 8px; } }
+
+.icon { width: 1em; height: 1em; flex: none; vertical-align: -.14em; }
+.icon.voll { fill: currentColor; }
 
 .knopf {
   display: inline-flex; align-items: center; gap: 6px; justify-content: center;
@@ -296,7 +299,7 @@ dialog.detail::backdrop { background: rgba(10, 20, 15, .45); }
 .tabelle td.zahl, .tabelle th.zahl { text-align: right; font-variant-numeric: tabular-nums; }
 .tabelle tr.hervor td { font-weight: 700; }
 .quelle { font-size: 12px; color: var(--farbe-text-leise); margin-top: 8px; }
-.quelle.ungeprueft::before { content: "⚠ "; }
+.quelle.ungeprueft::before { content: "⚠\FE0E  "; }
 .verfuegbar-liste { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .verfuegbar-liste a { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-decoration: none; color: inherit; padding: 8px 10px; border-radius: var(--radius-klein); background: var(--farbe-hintergrund); }
 
