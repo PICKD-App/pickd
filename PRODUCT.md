@@ -90,26 +90,33 @@ Fertig: Angebote, Pfand-Hinweis, Karte mit allen Automaten, Automaten-Ansicht, P
 Zuckerfrei, Vegan, Gekühlt), Produktwünsche mit Likes, Produktsuche, Favoriten, nächster Automat per GPS,
 Betreiber-Login (Demo-Passwort), Übersicht, Bestand/Nachfüll-Liste, Statistik, Sortiment & Preise.
 
-Später: Umfrage-Auswertung (sobald es Ergebnisse gibt). Ganz am Schluss: Mockup und eventuell Handy-App.
+Ganz am Schluss: Mockup und eventuell Handy-App.
 
-## Was die Umfrage misst (Tobias Mitterbauer)
-10 Fragen, mind. 30 Personen. Für die App relevant: Würden sie eine PICKD-App nutzen (Frage 8), wie wichtig
-sind Nährwertangaben (Frage 9) und Proteingehalt (Frage 6), welche Preise sind okay (Frage 5: unter 2 € bis über 4 €).
-**Ergebnisse gibt es noch keine** (Stand 03.11.). Sobald sie da sind, gehören sie hier hinein, weil sie Design-Entscheidungen begründen.
+## Umfrage-Ergebnisse (Tobias Mitterbauer)
+Anonyme Online-Umfrage an der HAK/HAS St. Pölten, 1.–18.12.2026, **167 Antworten** (151 Schüler:innen, 16 Lehrkräfte und Personal).
+Teilnahme war freiwillig und nur an einer Schule, die Werte gelten also nicht für Gym, Bahnhof oder Einkaufszentrum.
+
+| Thema | Ergebnis | Was das für die App heißt |
+|---|---|---|
+| App nutzen | 38 % ja, 43 % vielleicht, 19 % nein | Die App ist ein Zusatz. Sie muss sofort nützlich sein, der Automat funktioniert auch ohne sie. |
+| Gesunde Snacks wichtig oder sehr wichtig | zwei Drittel (Ø 3,8 von 5) | Nährwerte und Labels gut sichtbar lassen |
+| Beliebteste Produkte | Proteinriegel 56 %, Reiswaffeln/Salzgebäck 51 %, Sandwiches 50 %, zuckerfreie Getränke 47 % | Filter „High Protein“ und „Zuckerfrei“ vorne |
+| Preis | am häufigsten 1,50–2,00 € (Snack 50 %, Getränk 65 %) | Preis immer direkt auf der Produkt-Karte |
+| Bezahlen | 79 % bargeldlos (53 % Handy, 26 % Karte) | – |
+| Kaufhäufigkeit | 52 % mindestens zweimal pro Woche, 4 % nie | Grundlage für die Verkaufszahlen im Finanzplan |
 
 ## Automaten (Fabian Pendl)
 Verglichen: boxed. Snackautomat basic (ab 4.740 €), TecMaschin VA-6K (3.731 €), Zitzmann AZ500 (6.499 €).
 Nur der AZ500 bietet laut Anbieter Live-Bestandsüberwachung und digitale Fernüberwachung. Davon hängt ab,
 ob `store.js` später echte Bestandsdaten bekommen kann.
 
-## Finanzplan Pilotautomat Schule (Stand 17.11.2026)
-Quelle: `PICKD_Finanzplan_Pilot_Schule.xlsx`, im Betreiber-Bereich als Tab „Finanzen“ eingebaut (Werte in `finanzen.js`,
-gleiche Formeln wie die Excel-Datei). Ein Zitzmann AZ500 an einer Schule, 180 Schultage, alle Beträge netto.
-- Ø Verkauf 1,58 €, Ø Einkauf 0,85 €, **Ø Gewinn je Verkauf 0,73 €** (16 Produkte; Energydrinks und Sandwich nicht an Schulen)
-- Szenarien 20 / 35 / 50 Verkäufe pro Schultag → Ergebnis Jahr 1: −6.784 € / −4.821 € / −2.859 €
-- **Break-even: rund 65 Verkäufe pro Schultag** (laufend, inkl. Abschreibung), also mehr als im optimistischen Szenario
-- Startkapital nötig (realistisch): rund 11.021 €. Offen: Startkapital, Miete oder Umsatzbeteiligung, Kartenleser, Begründung der Verkaufszahlen
-- Dieser Plan ersetzt die alte Rechnung mit 3,50 € Durchschnittspreis aus dem Businessplan.
+## Finanzplan Pilotautomat Schule (Stand 31.12.2026)
+Quelle: Businessplan und `PICKD_Finanzplan_mit_Umfrage.xlsx` (beide intern, nicht im Repo), im Betreiber-Bereich als Tab „Finanzen“
+eingebaut (Werte in `finanzen.js`, gleiche Formeln wie die Excel-Datei). Ein Zitzmann AZ500 an einer Schule, 180 Schultage, alle Beträge netto.
+- Ø Verkauf 1,72 €, Ø Einkauf 0,85 €, **Ø Gewinn je Verkauf 0,86 €**, nach 10 % Umsatzbeteiligung der Schule 0,69 € (13 Produkte, nach Umfrage gewichtet)
+- Szenarien 27 / 41 / 55 Verkäufe pro Schultag → Ergebnis Jahr 1: −2.443 € / −702 € / +1.038 €
+- **Break-even: rund 40 Verkäufe pro Schultag** (laufend, inkl. Abschreibung), das realistische Szenario liegt knapp darüber
+- Startkapital nötig (realistisch): mindestens 8.189 €, geplant sind 9.000 €. Offen: Herkunft des Startkapitals, Umsatzbeteiligung verhandeln, Kartenleser
 
 Für das Design heißt das: Zahlen ehrlich zeigen, auch wenn sie negativ sind. Minus in Rot, Fazit in einem Satz.
 

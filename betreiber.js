@@ -371,7 +371,7 @@
       </div>
 
       <div class="kpis">
-        <div class="box kpi"><div class="titel">Ø Gewinn je Verkauf</div><div class="wert">${S.euro(r.oDB)}</div><div class="unter">${Math.round(r.oDBProzent * 100)} % vom Nettopreis ${S.euro(r.oNetto)}</div></div>
+        <div class="box kpi"><div class="titel">Ø Gewinn je Verkauf</div><div class="wert">${S.euro(r.oDB)}</div><div class="unter">${Math.round(r.oDBProzent * 100)} % vom Nettopreis ${S.euro(r.oNetto)}${r.beteiligung ? ` · nach Schulanteil ${S.euro(r.oNetto * (1 - r.beteiligung) - r.oEinkauf)}` : ''}</div></div>
         <div class="box kpi ${be > besterTag ? 'warnung' : ''}"><div class="titel">Break-even</div><div class="wert">${beText}</div><div class="unter">Verkäufe pro Schultag nötig</div></div>
         <div class="box kpi ${gewaehlt.ergebnis < 0 ? 'warnung' : ''}"><div class="titel">Ergebnis Jahr 1</div><div class="wert">${euro0(gewaehlt.ergebnis)}</div><div class="unter">${S.esc(gewaehlt.name)} · ${gewaehlt.proTag} pro Tag</div></div>
         <div class="box kpi"><div class="titel">Startkapital nötig</div><div class="wert">${euro0(r.startkapitalNoetig)}</div><div class="unter">mindestens, damit das Konto nie ins Minus geht</div></div>
@@ -457,17 +457,17 @@
           <h2 style="margin-bottom:10px">Laufende Kosten pro Monat</h2>
           <ul class="kosten-liste">${plan.fixkosten.map(f => `<li><span>${S.esc(f.name)}</span><strong>${euro0(f.betrag)}</strong></li>`).join('')}
             <li class="summe"><span>Gesamt</span><strong>${euro0(r.fixMonat)}</strong></li></ul>
-          <p class="leise klein">Fast alles sind Team-Schätzungen. An der Schule ist statt Miete auch eine Umsatzbeteiligung möglich.</p>
+          <p class="leise klein">Team-Schätzungen.${r.beteiligung ? ` Dazu kommen ${S.zahl(r.beteiligung * 100)} % vom Nettoumsatz für die Schule.` : ''}</p>
         </div>
       </div>
 
       <div class="zwei-spalten">
         <div class="box abschnitt">
           <h2 style="margin-bottom:10px">Sortiment im Pilot</h2>
-          <p class="klein" style="margin:0 0 8px">${plan.sortiment.filter(s => s.gewicht > 0).length} Produkte, alle gleich gewichtet. Ø Verkauf ${S.euro(r.oNetto)}, Ø Einkauf ${S.euro(r.oEinkauf)} (netto).</p>
+          <p class="klein" style="margin:0 0 8px">${plan.sortiment.filter(s => s.gewicht > 0).length} Produkte, gewichtet nach den Nennungen in der Umfrage. Ø Verkauf ${S.euro(r.oNetto)}, Ø Einkauf ${S.euro(r.oEinkauf)} (netto).</p>
           <ul class="hinweis-liste">${plan.sortiment.filter(s => s.hinweis).map(s =>
             `<li><span class="status ${s.gewicht ? 'fast' : 'leer'}">${s.gewicht ? 'prüfen' : 'nicht dabei'}</span><span><strong>${S.esc(s.name)}</strong> – ${S.esc(s.hinweis)}</span></li>`).join('')}</ul>
-          <p class="leise klein">Gerechnet mit dem Sortiment aus der Excel-Datei (19 Produkte). Das neue 38er-Sortiment ist noch nicht eingerechnet, weil Preise fehlen.</p>
+          <p class="leise klein">Gerechnet mit dem Startsortiment aus dem Businessplan. Die neuen Produkte in der App sind nicht eingerechnet, weil noch Preise fehlen.</p>
         </div>
         <div class="box abschnitt">
           <h2 style="margin-bottom:10px">Noch offen im Finanzplan</h2>

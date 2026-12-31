@@ -168,6 +168,16 @@ a { color: var(--farbe-primaer); }
   .automat-kopf .aktionen { position: absolute; top: 14px; right: 14px; }
   .automat-kopf .aktionen .knopf { padding: 7px 12px; font-size: 13px; }
 }
+/* Schmale Handys: Ampel-Werte bleiben in einer Zeile */
+@media (max-width: 374px) {
+  .automat-kopf { gap: 10px; padding: 14px 12px; }
+  .automat-kopf .typ-icon { width: 36px; height: 36px; font-size: 19px; }
+  .automat-kopf .aktionen { right: 12px; }
+  .automat-kopf .ampel { column-gap: 6px; font-size: 11.5px; letter-spacing: -.01em; }
+  .automat-kopf .ampel span { gap: 3px; }
+  .automat-kopf .punkt { width: 7px; height: 7px; }
+}
+@media (max-width: 350px) { .automat-kopf .ampel { margin-left: -46px; margin-top: 8px; } }
 
 .knopf {
   display: inline-flex; align-items: center; gap: 6px; justify-content: center;

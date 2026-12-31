@@ -69,6 +69,20 @@ code { background: var(--farbe-primaer-hell); padding: 1px 5px; border-radius: 4
   .tabelle:has(.fuell) th { font-size: 11px; }
   .tabelle:has(.fuell) .status { padding-inline: 5px; font-size: 10.5px; }
 }
+/* Schmale Handys: Kopfzeile und Tabellen passen auf den Schirm */
+@media (max-width: 374px) {
+  .kopf { gap: 8px; padding-inline: 12px; }
+  .kopf .marke { gap: 8px; }
+  .kopf-link { padding-inline: 10px; }
+  .marke-slogan { letter-spacing: .1em; }
+  .abschnitt:has(.tabelle .fuell) { padding-inline: 9px; }
+}
+@media (max-width: 350px) {
+  .kopf .marke img { height: 30px; }
+  .marke-name { font-size: 19px; }
+  .marke-slogan { font-size: 10px; letter-spacing: 0; }
+  .kopf-link { padding-inline: 8px; font-size: 12px; }
+}
 
 .bestand-zeile { display: grid; grid-template-columns: 28px 1fr 90px 54px auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--farbe-rand); font-size: 14px; }
 .bestand-zeile:last-child { border-bottom: none; }
@@ -122,6 +136,9 @@ code { background: var(--farbe-primaer-hell); padding: 1px 5px; border-radius: 4
   .finanz-tabelle:not(.liqui-tabelle) th, .finanz-tabelle:not(.liqui-tabelle) td { padding: 7px 5px; font-size: 13px; }
   .finanz-tabelle:not(.liqui-tabelle) th { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
   .finanz-tabelle:not(.liqui-tabelle) td:first-child { min-width: 96px; }
+}
+@media (max-width: 385px) {
+  .finanz-tabelle:not(.liqui-tabelle) th, .finanz-tabelle:not(.liqui-tabelle) td { padding-inline: 3px; font-size: 12.5px; }
 }
 .liqui-tabelle { font-size: 13px; }
 .liqui { position: relative; display: flex; gap: 4px; height: 170px; margin: 14px 0 26px; }

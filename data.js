@@ -34,63 +34,63 @@ window.PICKD_PRODUKTE = [
   },
   {
     id: 'esn-bar', name: 'ESN Designer Bar', kategorie: 'Riegel', emoji: '🏋️',
-    portion: 45, einheit: 'g', preis: 2.60, einkauf: 1.40, ust: 0.10,
+    portion: 45, einheit: 'g', preis: 2.50, einkauf: 1.40, ust: 0.10,
     lieferant: 'ESN (B2B-Anfrage)', vegan: false, gekuehlt: false,
     naehrwerte: { kcal: 389, fett: 19.1, kohlenhydrate: 29.8, zucker: 3.3, eiweiss: 31.6, salz: 0.22 },
     quelle: 'DocMorris/medpex (Herstellerangabe ESN)', geprueft: true
   },
   {
     id: 'nussmix', name: 'Seeberger Nuss-Mix', kategorie: 'Snack', emoji: '🥜',
-    portion: 40, einheit: 'g', preis: 1.70, einkauf: 0.85, ust: 0.10,
+    portion: 40, einheit: 'g', preis: 1.90, einkauf: 0.85, ust: 0.10,
     lieferant: 'Metro / Transgourmet', vegan: true, gekuehlt: false,
     naehrwerte: { kcal: 637, fett: 54, kohlenhydrate: 11, zucker: 4.8, eiweiss: 24, salz: 0.82 },
     quelle: 'REWE (Seeberger Edel-Nuss-Mix geröstet & gesalzen)', geprueft: true
   },
   {
     id: 'fruechtemix', name: 'Seeberger Trockenfrüchte-Mix', kategorie: 'Snack', emoji: '🍇',
-    portion: 50, einheit: 'g', preis: 1.70, einkauf: 0.90, ust: 0.10,
+    portion: 50, einheit: 'g', preis: 1.90, einkauf: 0.90, ust: 0.10,
     lieferant: 'Metro / Transgourmet', vegan: true, gekuehlt: false,
     naehrwerte: { kcal: 300, fett: 1, kohlenhydrate: 68, zucker: 60, eiweiss: 2.5, salz: 0.05 },
     quelle: 'Schätzwert – genaue Sorte noch festlegen', geprueft: false
   },
   {
     id: 'riceup', name: 'Rice Up Reiswaffeln Schoko', kategorie: 'Snack', emoji: '🍘',
-    portion: 60, einheit: 'g', preis: 1.40, einkauf: 0.70, ust: 0.10,
+    portion: 60, einheit: 'g', preis: 1.60, einkauf: 0.70, ust: 0.10,
     lieferant: 'Metro / Transgourmet', vegan: false, gekuehlt: false,
     naehrwerte: { kcal: 482, fett: 21, kohlenhydrate: 64, zucker: 28, eiweiss: 7.4, salz: 0.12 },
     quelle: 'Richtwert (vergleichbare Schoko-Reiswaffeln)', geprueft: false
   },
   {
     id: 'skyr-natur', name: 'Ehrmann Skyr Natur', kategorie: 'Gekühlt', emoji: '🥣',
-    portion: 250, einheit: 'g', preis: 1.80, einkauf: 0.95, ust: 0.10,
+    portion: 250, einheit: 'g', preis: 2.00, einkauf: 0.95, ust: 0.10,
     lieferant: 'Metro / Transgourmet', vegan: false, gekuehlt: true,
     naehrwerte: { kcal: 51, fett: 0.1, kohlenhydrate: 3.6, zucker: 3.6, eiweiss: 9, salz: 0.1 },
     quelle: 'REWE (Ehrmann High Protein Skyr Natural)', geprueft: true
   },
   {
     id: 'voeslauer-still', name: 'Vöslauer still', kategorie: 'Getränk', emoji: '💧',
-    portion: 500, einheit: 'ml', preis: 1.20, einkauf: 0.42, ust: 0.10, pfand: 0.25,
+    portion: 500, einheit: 'ml', preis: 1.50, einkauf: 0.42, ust: 0.20, pfand: 0.25,
     lieferant: 'Getränkegroßhandel', vegan: true, gekuehlt: false,
     naehrwerte: { kcal: 0, fett: 0, kohlenhydrate: 0, zucker: 0, eiweiss: 0, salz: 0 },
     quelle: 'Mineralwasser (keine Nährwerte)', geprueft: true
   },
   {
     id: 'voeslauer-prickelnd', name: 'Vöslauer prickelnd', kategorie: 'Getränk', emoji: '🫧',
-    portion: 500, einheit: 'ml', preis: 1.20, einkauf: 0.42, ust: 0.10, pfand: 0.25,
+    portion: 500, einheit: 'ml', preis: 1.50, einkauf: 0.42, ust: 0.20, pfand: 0.25,
     lieferant: 'Getränkegroßhandel', vegan: true, gekuehlt: false,
     naehrwerte: { kcal: 0, fett: 0, kohlenhydrate: 0, zucker: 0, eiweiss: 0, salz: 0 },
     quelle: 'Mineralwasser (keine Nährwerte)', geprueft: true
   },
   {
     id: 'roemerquelle', name: 'Römerquelle Emotion zuckerfrei', kategorie: 'Getränk', emoji: '🍋',
-    portion: 500, einheit: 'ml', preis: 1.70, einkauf: 0.60, ust: 0.20, pfand: 0.25,
+    portion: 500, einheit: 'ml', preis: 1.90, einkauf: 0.60, ust: 0.20, pfand: 0.25,
     lieferant: 'Getränkegroßhandel', vegan: true, gekuehlt: false,
     naehrwerte: { kcal: 1, fett: 0, kohlenhydrate: 0, zucker: 0, eiweiss: 0, salz: 0 },
     quelle: 'eurogast Datenblatt (Sorte Zitrone-Limette)', geprueft: true
   },
   {
     id: 'coke-zero', name: 'Coca-Cola Zero Dose', kategorie: 'Getränk', emoji: '🥤',
-    portion: 330, einheit: 'ml', preis: 1.70, einkauf: 0.62, ust: 0.20, pfand: 0.25,
+    portion: 330, einheit: 'ml', preis: 1.90, einkauf: 0.62, ust: 0.20, pfand: 0.25,
     lieferant: 'Getränkegroßhandel / Metro', vegan: true, gekuehlt: false,
     naehrwerte: { kcal: 0.2, fett: 0, kohlenhydrate: 0, zucker: 0, eiweiss: 0, salz: 0.02 },
     quelle: 'Eurogast-Datenblatt & REWE (Herstellerangabe Coca-Cola)', geprueft: true
@@ -118,7 +118,7 @@ window.PICKD_PRODUKTE = [
   },
   {
     id: 'risbellis', name: 'Risbellis Honig', kategorie: 'Snack', emoji: '🍯',
-    portion: 40, einheit: 'g', preis: 1.30, einkauf: 0.60, ust: 0.10,
+    portion: 40, einheit: 'g', preis: 1.50, einkauf: 0.60, ust: 0.10,
     lieferant: 'Metro / Transgourmet', vegan: false, gekuehlt: false,
     naehrwerte: { kcal: 405, fett: 1.5, kohlenhydrate: 89, zucker: 17, eiweiss: 7.5, salz: 0.01 },
     quelle: 'wikifit/fatsecret (keine Herstellerangabe gefunden)', geprueft: false
@@ -295,21 +295,17 @@ window.PICKD_AUTOMATEN = [
     id: 'hak', name: 'HAK St. Pölten', typ: 'schule',
     adresse: 'Bundesschulzentrum, Waldstraße, 3100 St. Pölten',
     koordinaten: [48.20731, 15.61943], gekuehlt: true,
-    beschreibung: 'Im Schulgebäude der HAK/HAS',
+    beschreibung: 'Geplanter Pilotautomat',
     sortiment: [
-      'rawbite', 'more-bar', 'esn-bar', 'nussmix', 'fruechtemix', 'riceup', 'skyr-natur', 'voeslauer-still',
-      'voeslauer-prickelnd', 'roemerquelle', 'coke-zero', 'vitacoco', 'risbellis', 'risbellis-apfel',
-      'rice-krispies', 'barebells', 'power-system-joghurt', 'isostar-hp', 'babybel-hp', 'salanettis-hp',
-      'ehrmann-pudding-hp', 'noem-skyr-vanille', 'milbona-drink-vanille', 'noem-drink-erdbeere',
-      'milsani-pudding-hp', 'milbona-pudding-hp', 'milsani-topfen', 'spar-joghurt-hp', 'noem-pro35-banane',
-      'schaerdinger-kakao'
+      'rawbite', 'more-bar', 'esn-bar', 'nussmix', 'fruechtemix', 'riceup', 'risbellis', 'skyr-natur',
+      'skyr-heidelbeere', 'voeslauer-still', 'voeslauer-prickelnd', 'roemerquelle', 'coke-zero'
     ]
   },
   {
     id: 'htl', name: 'HTL St. Pölten', typ: 'schule',
     adresse: 'Waldstraße 3, 3100 St. Pölten',
     koordinaten: [48.20706, 15.61869], gekuehlt: true,
-    beschreibung: 'Im Schulgebäude der HTL',
+    beschreibung: 'Beispiel-Standort, noch nicht vereinbart',
     sortiment: [
       'rawbite', 'more-bar', 'esn-bar', 'nussmix', 'riceup', 'skyr-natur', 'voeslauer-still',
       'voeslauer-prickelnd', 'roemerquelle', 'coke-zero', 'vitacoco', 'risbellis', 'skyr-heidelbeere',
@@ -323,7 +319,7 @@ window.PICKD_AUTOMATEN = [
     id: 'speedfit', name: 'Speedfit St. Pölten Nord', typ: 'gym',
     adresse: 'Dr.-Doch-Gasse 3, 3107 St. Pölten',
     koordinaten: [48.21940, 15.64429], gekuehlt: true,
-    beschreibung: 'Im Fitnessstudio beim Eingang',
+    beschreibung: 'Beispiel-Standort, noch nicht vereinbart',
     sortiment: [
       'rawbite', 'more-bar', 'esn-bar', 'nussmix', 'skyr-natur', 'voeslauer-still', 'voeslauer-prickelnd',
       'roemerquelle', 'redbull-sf', 'vitacoco', 'monster-ultra', 'skyr-heidelbeere', 'barebells',
@@ -337,7 +333,7 @@ window.PICKD_AUTOMATEN = [
     id: 'hbf', name: 'Hauptbahnhof St. Pölten', typ: 'bahnhof',
     adresse: 'Bahnhofplatz 1, 3100 St. Pölten',
     koordinaten: [48.20828, 15.62468], gekuehlt: true,
-    beschreibung: 'In der Bahnhofshalle',
+    beschreibung: 'Beispiel-Standort, noch nicht vereinbart',
     sortiment: [
       'rawbite', 'more-bar', 'esn-bar', 'nussmix', 'fruechtemix', 'riceup', 'skyr-natur', 'voeslauer-still',
       'voeslauer-prickelnd', 'roemerquelle', 'coke-zero', 'redbull-sf', 'vitacoco', 'monster-ultra',
@@ -351,7 +347,7 @@ window.PICKD_AUTOMATEN = [
     id: 'ekz-sued', name: 'EKZ Süd St. Pölten', typ: 'einkaufszentrum',
     adresse: 'Rödlgasse, 3100 St. Pölten',
     koordinaten: [48.18225, 15.62086], gekuehlt: true,
-    beschreibung: 'Im Einkaufszentrum',
+    beschreibung: 'Beispiel-Standort, noch nicht vereinbart',
     sortiment: [
       'rawbite', 'more-bar', 'esn-bar', 'nussmix', 'fruechtemix', 'riceup', 'skyr-natur', 'voeslauer-still',
       'voeslauer-prickelnd', 'roemerquelle', 'coke-zero', 'vitacoco', 'risbellis', 'skyr-heidelbeere',
