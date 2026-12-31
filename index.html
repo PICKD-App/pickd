@@ -30,14 +30,19 @@
   </header>
 
   <main class="inhalt">
+    <!-- Einstieg: nur auf der Startseite sichtbar (siehe style.css) -->
+    <div class="einstieg">
+      <h1>Snacks, die zu dir passen.</h1>
+      <p>Schau vor dem Kauf, was im Automaten ist, was es kostet und was drinsteckt.</p>
+    </div>
+
     <!-- Produktsuche (gilt für Karte und Automaten-Ansicht) -->
     <div class="suche">
-      <input class="eingabe" type="search" id="suche" placeholder="🔍 Produkt suchen, z.B. Skyr oder Red Bull" aria-label="Produkt suchen" autocomplete="off">
+      <input class="eingabe" type="search" id="suche" placeholder="🔍 Produkt suchen, z.B. Skyr oder Riegel" aria-label="Produkt suchen" autocomplete="off">
     </div>
 
     <!-- Ansicht 1: Karte mit allen Automaten -->
     <section id="ansicht-karte">
-      <h1 class="sr-only">PICKD-Automaten in St. Pölten</h1>
       <div class="filterleiste" data-filterleiste></div>
       <div class="karten-layout">
         <div id="karte" aria-label="Karte mit allen PICKD-Automaten"></div>
