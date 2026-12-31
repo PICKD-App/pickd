@@ -25,7 +25,6 @@ Gehört zu [[PICKD App]]. Kunden-Seite: `index.html` · Betreiber-Bereich: `betr
 | Finanzplan-Werte ändern (Szenarien, Kosten, Gewichtung) | `finanzen.js` | Zahlen anpassen; der Tab „Finanzen“ rechnet automatisch neu. Zum Ausprobieren gehen die wichtigsten Werte auch direkt im Tab |
 | Angebot starten / beenden | Betreiber → Sortiment | In der Spalte „Angebot“ einen günstigeren Preis eintragen; Feld leeren beendet es |
 | Produktfoto statt Emoji | `data.js` | beim Produkt `bild: 'name.png'` ergänzen |
-| Umfrage-Zahlen ändern | `umfrage.js` | Anzahl der Personen eintragen, Prozent rechnet die App selbst aus |
 | Automat / Standort hinzufügen | `data.js` | Block in `PICKD_AUTOMATEN` kopieren, Koordinaten von openstreetmap.org |
 | App-Icon (Homescreen) tauschen | `icons/` | Dateien mit gleichem Namen ersetzen, dann in `index.html`, `betreiber.html` und `manifest.webmanifest` überall `?v=2` → `?v=3` |
 | Sortiment eines Automaten | `data.js` | Liste `sortiment: [...]` (oder live im Betreiber-Bereich) |
@@ -41,7 +40,6 @@ Nach jeder Änderung die Seite im Browser neu laden.
 - `kunde.js` – Kunden-Seite (Karte, Automat, Filter, Suche, Favoriten, nächster Automat per GPS, Produktdetails, Wünsche)
 - `betreiber.js` – Betreiber-Bereich (Übersicht, Bestand, Statistik, Sortiment, Preise & Angebote, Finanzen)
 - `finanzen.js` – Finanzplan Pilotautomat Schule (Werte und Formeln aus `PICKD_Finanzplan_mit_Umfrage.xlsx`)
-- `umfrage.js` – zusammengefasste Umfrage-Ergebnisse (Tab „Umfrage“ und Label „Umfrage-Favorit“ an der HAK)
 - `gemeinsam.js` – gemeinsame Bausteine
 - `style.css`, `betreiber.css` – Layout
 - `PRODUCT.md` – worum es geht, für wen, Marke und Ton · `DESIGN.md` – Design-Regeln (Farben, Schrift, Bausteine, Barrierefreiheit)
@@ -55,4 +53,4 @@ Nach jeder Änderung die Seite im Browser neu laden.
   - Der Standort funktioniert nur über `https://` (z.B. GitHub Pages) oder `localhost`, nicht beim Öffnen per Doppelklick.
   - Favoriten werden nur im jeweiligen Browser gespeichert.
 - ✅ Erledigt (03.11.): Angebote (Betreiber trägt Angebotspreis ein, Kunden sehen „Angebot“, alten Preis durchgestrichen und den Filter „🏷️ Angebote“; Demo: MORE Riegel und Skyr Natur) und Pfand-Hinweis bei Getränken.
-- ✅ Erledigt (31.12.): Umfrage-Auswertung mit 167 Antworten im Betreiber-Bereich. Mockup/Handy-App-Navigation ganz am Schluss.
+- Umfrage: ausgewertet (167 Antworten, siehe `PRODUCT.md`), wird in der App bewusst nicht gezeigt. Mockup/Handy-App-Navigation ganz am Schluss.

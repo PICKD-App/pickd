@@ -109,7 +109,6 @@ code { background: var(--farbe-primaer-hell); padding: 1px 5px; border-radius: 4
 .hbalken .zeile .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hbalken .spur { height: 14px; background: var(--farbe-hintergrund); border-radius: 4px; overflow: hidden; }
 .hbalken .spur > i { display: block; height: 100%; background: var(--farbe-primaer); border-radius: 4px; }
-.hbalken .spur > i.fehlt { background: color-mix(in srgb, var(--farbe-primaer) 38%, var(--farbe-karte)); }
 .hbalken .zahl { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 64px; text-align: right; }
 /* Handy: Namen dürfen zweizeilig sein statt abgeschnitten */
 @media (max-width: 600px) {

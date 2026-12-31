@@ -89,8 +89,7 @@ Preis, Einkauf und Nährwerte: Die App zeigt dann „Preis folgt“ / „Nährwe
 
 Fertig: Angebote, Pfand-Hinweis, Karte mit allen Automaten, Automaten-Ansicht, Produkt-Detail mit Nährwerten, Filter (High Protein,
 Zuckerfrei, Vegan, Gekühlt), Produktwünsche mit Likes, Produktsuche, Favoriten, nächster Automat per GPS,
-Betreiber-Login (Demo-Passwort), Übersicht, Bestand/Nachfüll-Liste, Statistik, Sortiment & Preise,
-Umfrage-Ergebnisse (Tab „Umfrage“, Label „Umfrage-Favorit“ an der HAK).
+Betreiber-Login (Demo-Passwort), Übersicht, Bestand/Nachfüll-Liste, Statistik, Sortiment & Preise.
 
 Ganz am Schluss: Mockup und eventuell Handy-App.
 
