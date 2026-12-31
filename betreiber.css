@@ -94,13 +94,15 @@ code { background: var(--farbe-primaer-hell); padding: 1px 5px; border-radius: 4
 .packliste strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* Diagramme (einfache Balken, ohne extra Bibliothek) */
-.saeulen { display: flex; align-items: flex-end; gap: 4px; height: 180px; padding-top: 18px; }
-.saeule { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.saeulen { display: flex; align-items: flex-end; gap: 4px; height: 198px; margin-top: 10px; }
+.saeule { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; padding: 17px 0 20px; }
+/* Wert und Beschriftung liegen im Innenabstand: so entspricht die Balkenhöhe genau der Zahl */
+.saeule > * { flex: 0 0 auto; }
 .saeule .balken { width: 100%; max-width: 38px; background: var(--farbe-primaer); border-radius: 5px 5px 0 0; position: relative; min-height: 2px; }
 .saeule .balken.wochenende { background: color-mix(in srgb, var(--farbe-primaer) 55%, white); }
 .saeule .balken.heute { background: var(--farbe-akzent); }
-.saeule .wert { font-size: 10px; color: var(--farbe-text-leise); margin-bottom: 2px; white-space: nowrap; }
-.saeule .beschr { font-size: 10.5px; color: var(--farbe-text-leise); margin-top: 4px; white-space: nowrap; }
+.saeule .wert { font-size: 10px; color: var(--farbe-text-leise); line-height: 15px; margin: -17px 0 2px; white-space: nowrap; }
+.saeule .beschr { font-size: 10.5px; color: var(--farbe-text-leise); line-height: 16px; min-height: 16px; margin: 4px 0 -20px; white-space: nowrap; }
 
 .hbalken { display: grid; gap: 8px; }
 .hbalken .zeile { display: grid; grid-template-columns: minmax(90px, 38%) 1fr auto; gap: 10px; align-items: center; font-size: 13.5px; }

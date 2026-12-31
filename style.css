@@ -67,6 +67,14 @@ a { color: var(--farbe-primaer); }
 .chip[aria-pressed="true"] { background: var(--farbe-akzent); border-color: var(--farbe-akzent); color: var(--farbe-akzent-text); font-weight: 600; }
 .chip-leeren { border-style: dashed; color: var(--farbe-text-leise); }
 
+/* ---------- Einstieg (nur Startseite) ---------- */
+.einstieg { margin: 4px 0 14px; }
+.einstieg h1 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.einstieg p { margin: 4px 0 0; color: var(--farbe-text-leise); max-width: 60ch; }
+.inhalt:has(#ansicht-karte.versteckt) .einstieg { display: none; }
+@media (min-width: 900px) { .einstieg h1 { font-size: 30px; } }
+@media (max-width: 350px) { .einstieg h1 { font-size: 21px; } }
+
 /* ---------- Suche ---------- */
 .suche { margin-bottom: 12px; display: flex; }
 .suche .eingabe { padding: 11px 16px; font-size: 15px; background: var(--farbe-karte); }
@@ -89,8 +97,8 @@ a { color: var(--farbe-primaer); }
 }
 @media (min-width: 900px) {
   .karten-layout { grid-template-columns: 1.5fr 1fr; }
-  #karte { height: calc(100vh - 150px); }
-  .automaten-liste { max-height: calc(100vh - 150px); overflow-y: auto; padding-right: 4px; }
+  #karte { height: calc(100vh - 230px); }
+  .automaten-liste { max-height: calc(100vh - 230px); overflow-y: auto; padding-right: 4px; }
 }
 
 .box {
@@ -145,6 +153,18 @@ a { color: var(--farbe-primaer); }
   background: var(--farbe-akzent); color: var(--farbe-akzent-text);
   font-size: 12px; display: grid; place-items: center; border: 2px solid #fff;
 }
+/* Pilotautomat (HAK) hervorheben. Wechselt der Pilotstandort, hier Name und Adresse anpassen */
+.pin-huelle[title="HAK St. Pölten"] { z-index: 900 !important; }
+.pin-huelle[title="HAK St. Pölten"] .pin:not(.gedimmt) { background: var(--farbe-akzent); border-color: var(--farbe-primaer); }
+.pin-huelle[title="HAK St. Pölten"] .pin:not(.gedimmt) > b { background: var(--farbe-primaer); color: var(--farbe-akzent); }
+.automat-karte[href="#/automat/hak"] .titel::after {
+  content: "Pilotautomat"; display: inline-block; margin-left: 8px; padding: 2px 7px; border-radius: 6px;
+  font-size: 10.5px; font-weight: 600; vertical-align: 2px;
+  background: var(--farbe-akzent); color: var(--farbe-akzent-text);
+}
+/* Die HTL liegt direkt neben der HAK: Pin um die Spitze nach links kippen, damit beide sichtbar sind */
+.pin-huelle[title="HTL St. Pölten"] .pin { transform: translate(-24px, 9px) rotate(-50deg) rotate(-45deg); }
+.pin-huelle[title="HTL St. Pölten"] .pin > :is(span, b) { transform: rotate(95deg); }
 .pin.gedimmt { background: #9aa5a0; }
 .pin.gedimmt > b { background: #fff; color: #666; border-color: #ccc; }
 
