@@ -1,6 +1,6 @@
 /* =========================================================
    PICKD – Betreiber-Bereich
-   Login · Übersicht · Bestand & Nachfüllen · Statistik · Sortiment · Finanzen
+   Login · Übersicht · Bestand & Nachfüllen · Statistik · Sortiment · Umfrage · Finanzen
    ========================================================= */
 (function () {
   const S = window.PICKD;
@@ -76,7 +76,7 @@
     if (!angemeldet()) return;
     document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === aktuellerTab));
     const ziel = document.getElementById('tab-inhalt');
-    ({ uebersicht: uebersicht, bestand: bestand, statistik: statistik, sortiment: sortiment, finanzen: finanzen })[aktuellerTab](ziel);
+    ({ uebersicht: uebersicht, bestand: bestand, statistik: statistik, sortiment: sortiment, umfrage: umfrage, finanzen: finanzen })[aktuellerTab](ziel);
   }
   window.addEventListener('pickd-update', zeichnen);
 
@@ -492,6 +492,46 @@
     ziel.querySelector('#fin-dauer').addEventListener('change', e => { const w = zahl(e.target); if (w != null && w >= 1) plan.nutzungsdauerJahre = w; neu(e.target.id); });
     const zurueck = ziel.querySelector('#finanz-zurueck');
     if (zurueck) zurueck.addEventListener('click', () => { finanzPlan = planKopie(); finanzen(ziel); meldung('Werte aus der Excel-Datei wiederhergestellt'); });
+  }
+
+  /* ========== 6. Umfrage ========== */
+  function umfrage(ziel) {
+    const u = window.PICKD_UMFRAGE;
+    const pz = n => Math.round(n / u.antworten * 100);
+    const balken = (liste, max) => `<div class="hbalken">${liste.map(x => `
+      <div class="zeile"><span class="name" title="${S.esc(x.name)}">${S.esc(x.name)}</span>
+        <div class="spur"><i class="${x.produkte && !x.produkte.length ? 'fehlt' : ''}" style="width:${x.anzahl / max * 100}%"></i></div><span class="zahl">${pz(x.anzahl)} %</span></div>`).join('')}</div>`;
+    const oft = u.haeufigkeit.slice(2).reduce((s, x) => s + x.anzahl, 0);
+    const bargeldlos = u.bezahlen.slice(0, 2).reduce((s, x) => s + x.anzahl, 0);
+    const fehlt = u.gruppen.filter(g => !g.produkte.length);
+
+    ziel.innerHTML = `
+      <div class="abschnitt-kopf"><h2>Was sich die Schule wünscht</h2>
+        <span class="leise klein">Echte Umfrage · ${S.esc(u.ort)} · ${S.esc(u.zeitraum)}</span></div>
+      <div class="kpis">
+        <div class="box kpi"><div class="titel">Antworten</div><div class="wert">${u.antworten}</div><div class="unter">${S.esc(u.davon)}</div></div>
+        <div class="box kpi"><div class="titel">Kaufen mind. 2× pro Woche</div><div class="wert">${pz(oft)} %</div><div class="unter">laut eigener Angabe</div></div>
+        <div class="box kpi"><div class="titel">Zahlen bargeldlos</div><div class="wert">${pz(bargeldlos)} %</div><div class="unter">Handy oder Karte</div></div>
+        <div class="box kpi"><div class="titel">Gesunde Snacks wichtig</div><div class="wert">${pz(u.gesundWichtig)} %</div><div class="unter">Ø ${S.zahl(u.gesundSchnitt)} von 5 Punkten</div></div>
+      </div>
+
+      <div class="box abschnitt">
+        <h2>Was würdest du am ehesten kaufen?</h2>
+        <p class="leise klein" style="margin:4px 0 12px">Mehrfachauswahl. Dunkel = im geplanten Pilotautomaten, grau = noch nicht dabei.</p>
+        ${balken(u.gruppen, u.antworten)}
+        <p class="leise klein" style="margin-bottom:0">${fehlt.map(g => `${S.esc(g.name)}: ${S.esc(g.hinweis)}.`).join(' ')}</p>
+      </div>
+
+      <div class="zwei-spalten">
+        <div class="box abschnitt"><h2 style="margin-bottom:12px">Wie oft würdest du kaufen?</h2>${balken(u.haeufigkeit, u.antworten)}</div>
+        <div class="box abschnitt"><h2 style="margin-bottom:12px">Wie willst du bezahlen?</h2>${balken(u.bezahlen, u.antworten)}
+          <h2 style="margin:20px 0 12px">Würdest du die App nutzen?</h2>${balken(u.app, u.antworten)}</div>
+      </div>
+
+      <div class="box abschnitt">
+        <h2>Grenzen der Umfrage</h2>
+        <p class="klein" style="margin:6px 0 0">Die Teilnahme war freiwillig und nur an einer Schule. Wahrscheinlich haben eher Interessierte mitgemacht. Der Finanzplan rechnet im realistischen Szenario deshalb nur mit 75 % der angegebenen Käufe. Für andere Standorte braucht es eine eigene Befragung.</p>
+      </div>`;
   }
 
   ansichtWaehlen();

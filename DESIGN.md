@@ -28,7 +28,8 @@ Schrift auf den hellen Plaketten in den dunkleren `--farbe-…-text`-Varianten (
 Die Ampel steht **nie allein als Farbe**, immer mit Wort („Verfügbar“, „Fast leer“, „Ausverkauft“).
 
 **Labels:** High Protein (Dark Green), Zuckerfrei (Petrol), Vegan (Grün), Gekühlt (Blau), alle mit weißer
-Schrift und Kontrast ≥ 4,5:1. „Angebot“ ist Lime mit Dark-Green-Schrift.
+Schrift und Kontrast ≥ 4,5:1. „Angebot“ ist Lime mit Dark-Green-Schrift,
+„Umfrage-Favorit“ Hellgrün mit Dark-Green-Schrift (nur am befragten Standort).
 
 Lime nie als Schriftfarbe auf Weiß oder Off White (kaum lesbar). Das Logo-Zeichen (limegrün) deshalb
 nur auf dunklen Flächen; auf hellen Flächen das App-Icon (Zeichen auf dunkelgrünem Quadrat) nehmen.

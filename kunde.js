@@ -238,11 +238,13 @@
             ${S.produktBild(p)}
             <div class="name">${S.esc(p.name)}</div>
             <div class="portion">${S.portionText(p)}</div>
-            ${S.labelsHtml(p)}
+            ${S.labelsHtml(p, a.id)}
             <div class="unten">${S.preisHtml(p)}${S.statusHtml(n)}</div>
           </button>`;
         }).join('') + '</div>';
     });
+    const u = window.PICKD_UMFRAGE;
+    if (html && u && a.id === u.automat) html = `<p class="umfrage-zeile">🗳️ <span><strong>Von euch mitbestimmt:</strong> ${u.antworten} Personen an der ${S.esc(u.ort)} haben abgestimmt.</span></p>` + html;
     document.getElementById('automat-produkte').innerHTML = html ||
       `<div class="box leer-hinweis">Kein Produkt in diesem Automaten passt zu ${suche ? 'deiner Suche' + (aktiveFilter.length ? ' und deinen Filtern' : '') : 'deinen Filtern'}.</div>`;
 
@@ -289,6 +291,7 @@
       ['davon Zucker', n.zucker, 'g'], ['Eiweiß', n.eiweiss, 'g', true], ['Salz', n.salz, 'g']
     ] : [];
     const hier = aktuellerAutomat ? S.bestand(aktuellerAutomat, id) : null;
+    const umfrage = S.umfrageZuProdukt(aktuellerAutomat, id);
     const andere = S.alleAutomaten().filter(a => a.id !== aktuellerAutomat && S.sortiment(a.id).includes(id));
 
     document.getElementById('produkt-detail').innerHTML = `
@@ -300,7 +303,8 @@
           ${hier != null ? `<div style="margin-top:6px">${S.statusHtml(hier)} <span style="font-size:12.5px;color:var(--farbe-text-leise)">${hier ? 'noch ' + hier + ' Stück hier' : ''}</span></div>` : ''}
         </div>
       </div>
-      ${S.labelsHtml(p)}
+      ${S.labelsHtml(p, aktuellerAutomat)}
+      ${umfrage ? `<p class="umfrage-zeile">🗳️ <span><strong>${umfrage.prozent} %</strong> der Befragten an dieser Schule würden „${S.esc(umfrage.gruppe)}“ kaufen.</span></p>` : ''}
       <h3>Nährwerte</h3>
       ${n ? `<table class="tabelle">
         <thead><tr><th><span class="sr-only">Nährwert</span></th><th class="zahl">pro ${einheit100}</th><th class="zahl">pro Packung (${S.portionText(p)})</th></tr></thead>

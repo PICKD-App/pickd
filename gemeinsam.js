@@ -31,9 +31,21 @@
       : `<div class="produkt-bild" aria-hidden="true">${p.emoji || '🛒'}</div>`;
   };
 
-  S.labelsHtml = function (p) {
+  /* Umfrage (umfrage.js): Wie viele Befragte würden so ein Produkt kaufen? Gilt nur für den befragten Standort */
+  S.umfrageZuProdukt = function (automatId, produktId) {
+    const u = window.PICKD_UMFRAGE;
+    if (!u || automatId !== u.automat) return null;
+    const g = u.gruppen.find(x => x.produkte.includes(produktId));
+    if (!g) return null;
+    const anteil = g.anzahl / u.antworten;
+    return { gruppe: g.name, prozent: Math.round(anteil * 100), favorit: anteil >= u.favoritAb };
+  };
+
+  S.labelsHtml = function (p, automatId) {
+    const u = S.umfrageZuProdukt(automatId, p.id);
+    const favorit = u && u.favorit ? '<span class="label umfrage">Umfrage-Favorit</span>' : '';
     const angebot = p.angebot ? '<span class="label angebot">Angebot</span>' : '';
-    return `<div class="labels">${angebot}${S.labels(p).map(l => `<span class="label ${l.key}">${l.text}</span>`).join('')}</div>`;
+    return `<div class="labels">${favorit}${angebot}${S.labels(p).map(l => `<span class="label ${l.key}">${l.text}</span>`).join('')}</div>`;
   };
 
   /* Preis mit Angebot (alter Preis durchgestrichen) und Pfand-Hinweis */
