@@ -295,21 +295,17 @@ window.PICKD_AUTOMATEN = [
     id: 'hak', name: 'HAK St. Pölten', typ: 'schule',
     adresse: 'Bundesschulzentrum, Waldstraße, 3100 St. Pölten',
     koordinaten: [48.20731, 15.61943], gekuehlt: true,
-    beschreibung: 'Im Schulgebäude der HAK/HAS',
+    beschreibung: 'Geplanter Pilotautomat',
     sortiment: [
-      'rawbite', 'more-bar', 'esn-bar', 'nussmix', 'fruechtemix', 'riceup', 'skyr-natur', 'voeslauer-still',
-      'voeslauer-prickelnd', 'roemerquelle', 'coke-zero', 'vitacoco', 'risbellis', 'risbellis-apfel',
-      'rice-krispies', 'barebells', 'power-system-joghurt', 'isostar-hp', 'babybel-hp', 'salanettis-hp',
-      'ehrmann-pudding-hp', 'noem-skyr-vanille', 'milbona-drink-vanille', 'noem-drink-erdbeere',
-      'milsani-pudding-hp', 'milbona-pudding-hp', 'milsani-topfen', 'spar-joghurt-hp', 'noem-pro35-banane',
-      'schaerdinger-kakao'
+      'rawbite', 'more-bar', 'esn-bar', 'nussmix', 'fruechtemix', 'riceup', 'risbellis', 'skyr-natur',
+      'skyr-heidelbeere', 'voeslauer-still', 'voeslauer-prickelnd', 'roemerquelle', 'coke-zero'
     ]
   },
   {
     id: 'htl', name: 'HTL St. Pölten', typ: 'schule',
     adresse: 'Waldstraße 3, 3100 St. Pölten',
     koordinaten: [48.20706, 15.61869], gekuehlt: true,
-    beschreibung: 'Im Schulgebäude der HTL',
+    beschreibung: 'Beispiel-Standort, noch nicht vereinbart',
     sortiment: [
       'rawbite', 'more-bar', 'esn-bar', 'nussmix', 'riceup', 'skyr-natur', 'voeslauer-still',
       'voeslauer-prickelnd', 'roemerquelle', 'coke-zero', 'vitacoco', 'risbellis', 'skyr-heidelbeere',
@@ -323,7 +319,7 @@ window.PICKD_AUTOMATEN = [
     id: 'speedfit', name: 'Speedfit St. Pölten Nord', typ: 'gym',
     adresse: 'Dr.-Doch-Gasse 3, 3107 St. Pölten',
     koordinaten: [48.21940, 15.64429], gekuehlt: true,
-    beschreibung: 'Im Fitnessstudio beim Eingang',
+    beschreibung: 'Beispiel-Standort, noch nicht vereinbart',
     sortiment: [
       'rawbite', 'more-bar', 'esn-bar', 'nussmix', 'skyr-natur', 'voeslauer-still', 'voeslauer-prickelnd',
       'roemerquelle', 'redbull-sf', 'vitacoco', 'monster-ultra', 'skyr-heidelbeere', 'barebells',
@@ -337,7 +333,7 @@ window.PICKD_AUTOMATEN = [
     id: 'hbf', name: 'Hauptbahnhof St. Pölten', typ: 'bahnhof',
     adresse: 'Bahnhofplatz 1, 3100 St. Pölten',
     koordinaten: [48.20828, 15.62468], gekuehlt: true,
-    beschreibung: 'In der Bahnhofshalle',
+    beschreibung: 'Beispiel-Standort, noch nicht vereinbart',
     sortiment: [
       'rawbite', 'more-bar', 'esn-bar', 'nussmix', 'fruechtemix', 'riceup', 'skyr-natur', 'voeslauer-still',
       'voeslauer-prickelnd', 'roemerquelle', 'coke-zero', 'redbull-sf', 'vitacoco', 'monster-ultra',
@@ -351,7 +347,7 @@ window.PICKD_AUTOMATEN = [
     id: 'ekz-sued', name: 'EKZ Süd St. Pölten', typ: 'einkaufszentrum',
     adresse: 'Rödlgasse, 3100 St. Pölten',
     koordinaten: [48.18225, 15.62086], gekuehlt: true,
-    beschreibung: 'Im Einkaufszentrum',
+    beschreibung: 'Beispiel-Standort, noch nicht vereinbart',
     sortiment: [
       'rawbite', 'more-bar', 'esn-bar', 'nussmix', 'fruechtemix', 'riceup', 'skyr-natur', 'voeslauer-still',
       'voeslauer-prickelnd', 'roemerquelle', 'coke-zero', 'vitacoco', 'risbellis', 'skyr-heidelbeere',

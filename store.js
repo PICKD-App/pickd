@@ -15,7 +15,7 @@
   /* Verhalten je Standorttyp für die Simulation */
   const PROFILE = {
     schule: {
-      proTag: 28, wochenende: [0, 0], stunden: { 7: 2, 8: 3, 9: 6, 10: 8, 11: 3, 12: 7, 13: 5, 14: 2, 15: 2, 16: 1 },
+      proTag: 41, wochenende: [0, 0], stunden: { 7: 2, 8: 3, 9: 6, 10: 8, 11: 3, 12: 7, 13: 5, 14: 2, 15: 2, 16: 1 },
       kategorie: { Riegel: 1.2, Snack: 1.3, Getränk: 1.1, Gekühlt: 0.6 }, proteinBonus: 1
     },
     gym: {
