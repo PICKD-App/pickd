@@ -65,11 +65,13 @@
   });
 
   /* ---------- Suche ---------- */
-  const suchfeld = document.getElementById('suche');
-  suchfeld.addEventListener('input', () => {
-    suche = suchfeld.value.trim();
+  // Startseite und Automaten-Ansicht haben je ein Suchfeld, beide zeigen dasselbe
+  const suchfelder = document.querySelectorAll('[data-suche]');
+  suchfelder.forEach(feld => feld.addEventListener('input', () => {
+    suche = feld.value.trim();
+    suchfelder.forEach(f => { if (f !== feld) f.value = feld.value; });
     allesNeuZeichnen();
-  });
+  }));
 
   /* ---------- Karte ---------- */
   function karteStarten() {
@@ -112,7 +114,7 @@
     const gedimmt = filterAktiv() && !z.passend;
     return L.divIcon({
       className: 'pin-huelle',
-      html: `<div class="pin ${gedimmt ? 'gedimmt' : ''}"><span>${S.icon(a.typ)}</span><b>${zahl}</b></div>`,
+      html: `<div class="pin ${gedimmt ? 'gedimmt' : ''}"><b>${zahl}</b></div>`,
       iconSize: [44, 44], iconAnchor: [22, 50]
     });
   }
@@ -138,7 +140,7 @@
       ? `Gerade hat kein Automat „${S.esc(suche)}“${aktiveFilter.length ? ' passend zu deinen Filtern' : ''} vorrätig.`
       : 'Gerade gibt es kein Produkt, das zu <strong>allen</strong> gewählten Filtern passt. Probier weniger Filter.';
     document.getElementById('automaten-liste').innerHTML = (keinTreffer
-      ? `<div class="box leer-hinweis">${keinTrefferText}</div>` : '') +
+      ? `<p class="leer-hinweis">${keinTrefferText}</p>` : '') +
       automaten.map(({ a, z, km }) => {
       const typ = S.typen[a.typ];
       const gedimmt = aktiv && !z.passend;
@@ -147,11 +149,21 @@
       const zeile = aktiv
         ? `<div class="ampel"><span><i class="punkt ${z.passend ? 'ok' : 'leer'}"></i>${z.passend} passende${z.passend === 1 ? 's' : ''} Produkt${z.passend === 1 ? '' : 'e'} verfügbar</span></div>`
         : `<div class="ampel"><span><i class="punkt ok"></i>${z.ok} verfügbar</span>${z.fast ? `<span><i class="punkt fast"></i>${z.fast} fast leer</span>` : ''}${z.leer ? `<span><i class="punkt leer"></i>${z.leer} ausverkauft</span>` : ''}</div>`;
-      return `<a class="box automat-karte ${gedimmt ? 'gedimmt' : ''} ${istNaechster ? 'naechster' : ''}" href="#/automat/${a.id}" style="text-decoration:none">
-        <div class="typ-icon">${S.icon(a.typ)}</div>
+      return `<a class="automat-karte ${gedimmt ? 'gedimmt' : ''}" href="#/automat/${a.id}">
         <div><div class="titel">${S.esc(a.name)}</div><div class="info">${entfernung}${typ.name} · ${S.esc(a.adresse)}</div>${zeile}</div>
-        <span class="pfeil">›</span></a>`;
+        <div class="auslage">${auslage(a.id)}</div></a>`;
     }).join('');
+  }
+
+  // Ein paar Snacks, die dort gerade da sind (passend zu Suche und Filter):
+  // aus jeder Kategorie eines, Besonderheiten des Standorts zuerst
+  const selten = id => S.alleAutomaten().filter(a => S.sortiment(a.id).includes(id)).length;
+  function auslage(automatId) {
+    const da = S.sortiment(automatId).filter(id => S.bestand(automatId, id) > 0).map(S.produkt).filter(passt);
+    const stapel = ['Gekühlt', 'Riegel', 'Getränk', 'Snack'].map(k => da.filter(p => p.kategorie === k).sort((x, y) => selten(x.id) - selten(y.id)));
+    const wahl = [];
+    while (wahl.length < 4 && stapel.some(s => s.length)) stapel.forEach(s => s.length && wahl.push(s.shift()));
+    return S.auslage(wahl.slice(0, 4));
   }
 
   /* ---------- Nächster Automat (Standort per GPS) ---------- */
@@ -204,70 +216,59 @@
   });
 
   /* ---------- Automaten-Ansicht ---------- */
+  const ortText = t => S.esc(t).replace(/St\. /g, 'St.\u00a0'); // „St. Pölten“ nicht umbrechen
   function automatZeichnen() {
     const a = S.automat(aktuellerAutomat);
     if (!a) { location.hash = '#/'; return; }
-    const typ = S.typen[a.typ];
     const z = zaehle(a.id);
     const route = `https://www.google.com/maps/dir/?api=1&destination=${a.koordinaten[0]},${a.koordinaten[1]}`;
+    document.title = a.name + ' – ' + S.config.firmenname;
 
     document.getElementById('automat-kopf').innerHTML = `
-      <div class="box automat-kopf">
-        <div class="typ-icon">${S.icon(a.typ)}</div>
-        <div>
-          <h1>${S.esc(a.name)}</h1>
-          <div class="info">${typ.name} · ${S.esc(a.adresse)}</div>
-          <div class="info">${S.esc(a.beschreibung || '')}</div>
-          <div class="ampel"><span><i class="punkt ok"></i>${z.ok} verfügbar</span><span><i class="punkt fast"></i>${z.fast} fast leer</span><span><i class="punkt leer"></i>${z.leer} ausverkauft</span></div>
-        </div>
-        <div class="aktionen"><a class="knopf leise" href="${route}" target="_blank" rel="noopener">${S.icon('route')} Route</a></div>
-      </div>`;
+      <a class="link" href="#/">Alle Automaten</a>
+      <h1>${ortText(a.name)}</h1>
+      <p>${S.typen[a.typ].name} · ${ortText(a.adresse)}</p>
+      <p>${S.esc(a.beschreibung || '')}</p>
+      <div class="ampel"><span><i class="punkt ok"></i>${z.ok} verfügbar</span><span><i class="punkt fast"></i>${z.fast} fast leer</span><span><i class="punkt leer"></i>${z.leer} ausverkauft</span></div>
+      <a class="link" href="${route}" target="_blank" rel="noopener">Route anzeigen</a>`;
 
-    // Produkte nach Kategorie gruppieren, verfügbare zuerst
+    // Ein Regal pro Kategorie, verfügbare Produkte zuerst
     const produkte = S.sortiment(a.id).map(id => S.produkt(id)).filter(passt);
     let html = '';
     KATEGORIEN.forEach(kat => {
       const liste = produkte.filter(p => p.kategorie === kat)
         .sort((x, y) => (S.bestand(a.id, y.id) > 0) - (S.bestand(a.id, x.id) > 0) || x.name.localeCompare(y.name));
       if (!liste.length) return;
-      html += `<h2 class="kategorie-titel">${KATEGORIE_TITEL[kat]}</h2><div class="produkt-raster">` +
+      html += `<h2 class="regal-titel">${KATEGORIE_TITEL[kat]}</h2><div class="regal">` +
         liste.map(p => {
           const n = S.bestand(a.id, p.id);
-          return `<button class="box produkt-karte ${n ? '' : 'leer'}" data-produkt="${p.id}">
-            ${S.istFavorit(p.id) ? '<span class="favorit-stern" title="Favorit">' + S.icon('stern', 'voll') + '</span>' : ''}
-            ${S.kernwertHtml(p)}
-            <div class="name">${S.esc(p.name)}</div>
-            <div class="portion">${S.portionText(p)}</div>
-            ${S.labelsHtml(p)}
-            <div class="unten">${S.preisHtml(p)}${S.statusHtml(n)}</div>
+          const info = [S.portionText(p)].concat(S.labels(p).map(l => l.text), S.istFavorit(p.id) ? 'Favorit' : []).join(' · ');
+          return `<button class="produkt-karte ${n ? '' : 'leer'}" data-produkt="${p.id}">
+            <span class="stand">${n ? S.produktBild(p) : S.leeresFach}</span>
+            <span class="schiene">${S.preisHtml(Object.assign({}, p, { pfand: null }))}</span>
+            <span class="daten"><span class="name">${S.esc(p.name)}</span>
+              <span class="info">${info}${p.pfand && p.preis != null ? `<br>+ ${S.euro(p.pfand)} Pfand` : ''}</span>
+              ${S.statusHtml(n)}</span>
           </button>`;
         }).join('') + '</div>';
     });
-    if (html) html += '<p class="kernwert-hinweis">Große Zahl: Wert pro Packung. ⚠\uFE0E Richtwert, noch nicht geprüft.</p>';
     document.getElementById('automat-produkte').innerHTML = html ||
-      `<div class="box leer-hinweis">Kein Produkt in diesem Automaten passt zu ${suche ? 'deiner Suche' + (aktiveFilter.length ? ' und deinen Filtern' : '') : 'deinen Filtern'}.</div>`;
+      `<p class="leer-hinweis">Kein Produkt in diesem Automaten passt zu ${suche ? 'deiner Suche' + (aktiveFilter.length ? ' und deinen Filtern' : '') : 'deinen Filtern'}.</p>`;
 
     wuenscheZeichnen(a);
   }
 
   /* ---------- Produktwünsche ---------- */
   function wuenscheZeichnen(a) {
-    const liste = S.wuensche(a.id);
     document.getElementById('automat-wuensche').innerHTML = `
-      <section class="box wuensche">
-        <h2>Produktwünsche</h2>
-        <p class="unterzeile">Was fehlt dir hier? Wünsch dir ein Produkt oder unterstütze die Wünsche anderer – die beliebtesten kommen ins Sortiment.</p>
-        <form class="wunsch-form" id="wunsch-form">
-          <input class="eingabe" id="wunsch-eingabe" aria-label="Produktwunsch" maxlength="60" placeholder="z.B. Proteinshake Vanille" autocomplete="off" required>
-          <button class="knopf" type="submit">Wünschen</button>
+      <div><h2>Produkt wünschen</h2><p>Was fehlt dir hier?</p></div>
+      <div>
+        <form class="wunsch-formular" id="wunsch-form">
+          <input id="wunsch-eingabe" aria-label="Produktwunsch" maxlength="60" placeholder="Dein Wunsch" autocomplete="off" required>
+          <button type="submit">Wünschen</button>
         </form>
-        <ul class="wunsch-liste">
-          ${liste.length ? liste.map(w => `
-            <li class="wunsch"><span class="text">${S.esc(w.text)}</span>
-              <button class="like" data-like="${w.id}" aria-pressed="${S.wunschGeliked(w.id)}" title="Will ich auch">${S.icon('daumen')} ${w.likes}</button></li>`).join('')
-            : '<li class="leer-hinweis" style="padding:8px">Noch keine Wünsche – sei die/der Erste!</li>'}
-        </ul>
-      </section>`;
+        <ul class="wunsch-liste">${S.wunschZeilen(S.wuensche(a.id))}</ul>
+      </div>`;
     document.getElementById('wunsch-form').addEventListener('submit', e => {
       e.preventDefault();
       const eingabe = document.getElementById('wunsch-eingabe');
@@ -284,7 +285,7 @@
     const p = S.produkt(id);
     const n = p.naehrwerte;
     const faktor = p.portion / 100;
-    const einheit100 = p.einheit === 'ml' ? '100 ml' : '100 g';
+    const einheit100 = p.einheit === 'ml' ? '100\u00a0ml' : '100\u00a0g';
     const zeilen = n ? [
       ['Energie', n.kcal, 'kcal', true], ['Fett', n.fett, 'g'], ['Kohlenhydrate', n.kohlenhydrate, 'g'],
       ['davon Zucker', n.zucker, 'g'], ['Eiweiß', n.eiweiss, 'g', true], ['Salz', n.salz, 'g']
@@ -293,15 +294,13 @@
     const andere = S.alleAutomaten().filter(a => a.id !== aktuellerAutomat && S.sortiment(a.id).includes(id));
 
     document.getElementById('produkt-detail').innerHTML = `
-      <div class="detail-kopf">
-        ${S.produktBild(p)}
-        <div><h2>${S.esc(p.name)}</h2>
-          <div class="info" style="color:var(--farbe-text-leise)">${S.portionText(p)} · ${S.preisHtml(p)}</div>
-          <button class="knopf leise klein favorit-knopf" data-favorit="${p.id}" aria-pressed="${S.istFavorit(id)}">${S.istFavorit(id) ? S.icon('stern', 'voll') + ' Favorit' : S.icon('stern') + ' Als Favorit merken'}</button>
-          ${hier != null ? `<div style="margin-top:6px">${S.statusHtml(hier)} <span style="font-size:12.5px;color:var(--farbe-text-leise)">${hier ? 'noch ' + hier + ' Stück hier' : ''}</span></div>` : ''}
-        </div>
-      </div>
+      <div class="stand">${S.produktBild(p)}</div>
+      <div class="schiene">${S.preisHtml(p)}</div>
+      <div class="detail-text">
+      <h2>${S.esc(p.name)}</h2>
+      <div class="info"><span>${S.portionText(p)}</span>${hier != null ? S.statusHtml(hier) + (hier ? `<span>noch ${hier} Stück hier</span>` : '') : ''}</div>
       ${S.labelsHtml(p)}
+      <button class="favorit-knopf" data-favorit="${p.id}" aria-pressed="${S.istFavorit(id)}">${S.istFavorit(id) ? 'Favorit entfernen' : 'Als Favorit merken'}</button>
       <h3>Nährwerte</h3>
       ${n ? `<table class="tabelle">
         <thead><tr><th><span class="sr-only">Nährwert</span></th><th class="zahl">pro ${einheit100}</th><th class="zahl">pro Packung (${S.portionText(p)})</th></tr></thead>
@@ -314,7 +313,8 @@
       ${andere.length ? `<h3>${aktuellerAutomat ? 'Auch erhältlich in' : 'Erhältlich in'}</h3>
         <ul class="verfuegbar-liste">${andere.map(a => `
           <li><a href="#/automat/${a.id}" data-dialog-schliessen><span>${S.esc(a.name)}</span> ${S.statusHtml(S.bestand(a.id, id))}</a></li>`).join('')}
-        </ul>` : ''}`;
+        </ul>` : ''}
+      </div>`;
     const dialog = document.getElementById('produkt-dialog');
     if (!dialog.open) dialog.showModal();
   }
@@ -334,15 +334,18 @@
   });
 
   /* ---------- Navigation (#/ und #/automat/id) ---------- */
+  const startTitel = document.title;
+  S.startPosition = 0; // wo man auf der Startseite war, damit „Alle Automaten“ dorthin zurückführt
   function route() {
+    if (!aktuellerAutomat) S.startPosition = window.scrollY;
     const teile = location.hash.replace(/^#\/?/, '').split('/');
     const istAutomat = teile[0] === 'automat' && teile[1];
     aktuellerAutomat = istAutomat ? teile[1] : null;
     document.getElementById('ansicht-karte').classList.toggle('versteckt', !!istAutomat);
     document.getElementById('ansicht-automat').classList.toggle('versteckt', !istAutomat);
     allesNeuZeichnen();
-    window.scrollTo(0, 0);
-    if (!istAutomat) setTimeout(karteEinpassen, 0);
+    if (!istAutomat) { document.title = startTitel; setTimeout(karteEinpassen, 0); }
+    window.scrollTo(0, istAutomat ? 0 : S.startPosition);
   }
 
   function allesNeuZeichnen() {

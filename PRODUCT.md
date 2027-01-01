@@ -35,17 +35,14 @@ Produkt wirken, denn sie wird im Schulwettbewerb gezeigt.
 | Betreiber-Bereich (Übersicht, Bestand, Statistik, Sortiment, Finanzen) | `betreiber.html`, `betreiber.js` | **Operate** | Am Laptop, Daten schnell scannbar, klare Zahlen, Nachfüllbedarf sofort sichtbar. |
 | Eventuell später: Landingpage für den Wettbewerb | – | Persuade | Noch nicht geplant. |
 
-## Marke (aus Lucas Logo-Board, verbindlich)
-- **Name:** PICKD, Schriftzug „PICKD.“ mit „D.“ in Lime
+## Marke (seit 01.01.2027, löst das dunkelgrüne Design ab)
+- **Name:** PICKD, Schriftzug „PICKD.“ mit Punkt
 - **Slogan:** „pick what fits.“ (klein geschrieben)
-- **Zeichen:** „P“ mit Blatt, limegrün mit leichtem Verlauf. Offiziell und überall eingesetzt:
-  `pickd-zeichen.png` (durchsichtig, nur auf dunklen Flächen wie der Kopfzeile) und `icons/` (auf dunkelgrünem
-  Quadrat, für helle Flächen, Homescreen und Favicon). Das limegrüne Zeichen nie direkt auf Weiß/Off White setzen.
-- **Wortmarke:** „PICKD.“ in Weiß (auf dunkel) mit „D.“ in Lime, darunter „pick what fits.“ gesperrt.
-- **Farben:** Dark Green `#172B24` (Hauptfarbe), Lime `#C6F46B` (Akzent), Off White `#F8F9F3`
-  (Hintergrund), Grey `#6B6B6B` (Sekundär)
-- **Schrift:** Manrope, Bold für Titel, Regular für Text
-- Lime ist **Akzent**, keine Flächenfarbe für Text: auf Lime steht immer Dark Green.
+- **Zeichen:** „P“ mit Blatt (`pickd-zeichen.png`), einfarbig dunkel auf Limette, auch bei den App-Icons (`icons/`).
+- **Figur:** der rote Automat mit Augen (`zeichnungen.js`). Er zeigt auf der Startseite den echten Bestand.
+- **Farben:** Limette `#C6F46B`, Tinte `#24102E`, Tomatenrot `#FF5436`, Lila `#CBB5FF`, Weiß
+- **Schrift:** Gabarito (Google Fonts)
+- Genaue Regeln stehen in `DESIGN.md`.
 
 ## Wodurch PICKD sich abhebt (Businessplan, Konkurrenzvergleich)
 Konkurrenz: Selecta, Easy Vending, café+co, boxed., DGA Vending. Das sind große, allgemeine Automatenanbieter.
@@ -77,7 +74,7 @@ Für das Design heißt das: PICKD soll **nicht** wie ein klassischer Verkaufsaut
 - Reines HTML/CSS/JS, **kein Build-Schritt**, keine Frameworks. Karte: Leaflet + OpenStreetMap.
 - Veröffentlicht über **GitHub Pages** unter `https://pickd-app.github.io/pickd/` (Repo `PICKD-App/pickd`, Branch `main`). Alle Pfade relativ, `start_url` und `scope` im Manifest sind `/pickd/`.
 - Dateien liegen flach in einem Ordner, einzige Ausnahme ist `icons/` (GitHub-Web-Upload hat früher Ordner verloren).
-- Als App zum Homescreen hinzufügbar (`manifest.webmanifest`, kein Service Worker). Icon-Pfade haben `?v=2`; beim Tausch hochzählen.
+- Als App zum Homescreen hinzufügbar (`manifest.webmanifest`, kein Service Worker). Icon-Pfade haben `?v=3`; beim Tausch hochzählen.
 - `store.js` ist die einzige Datenschicht und soll später gegen echte Automaten-Daten getauscht werden. Eine echte Handy-App ist später möglich, deshalb Logik und Darstellung getrennt halten.
 - Plattform: **Web** (mobil zuerst, funktioniert auch am Desktop).
 

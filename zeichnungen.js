@@ -92,6 +92,11 @@
     </svg>`;
   };
 
+  /* Ein Snack als eigenes Bild, und das leere Fach dazu */
+  const bild = inhalt => `<svg viewBox="-32 -68 64 71" aria-hidden="true">${inhalt}</svg>`;
+  S.snackBild = p => bild(S.snack(p));
+  S.leeresFach = bild(spirale);
+
   /* Kleine Auslage für die Liste: ein paar Snacks nebeneinander */
   S.auslage = liste => liste.map(p => `<svg viewBox="-27 -68 54 71" aria-hidden="true">${S.snack(p)}</svg>`).join('');
 

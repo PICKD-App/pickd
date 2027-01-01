@@ -10,6 +10,7 @@
   let statistikTage = 7;
 
   S.kopfEinrichten();
+  document.querySelectorAll('[data-guckt]').forEach(x => { x.innerHTML = S.guckt; });
 
   /* ---------- Login (nur Demo!) ---------- */
   function angemeldet() {
@@ -70,6 +71,7 @@
   /* ---------- Tabs ---------- */
   document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => {
     aktuellerTab = btn.dataset.tab; zeichnen(); window.scrollTo(0, 0);
+    btn.scrollIntoView({ block: 'nearest', inline: 'center' });
   }));
 
   function zeichnen() {
@@ -90,33 +92,32 @@
 
     ziel.innerHTML = `
       <div class="kpis">
-        <div class="box kpi"><div class="titel">Umsatz heute</div><div class="wert">${S.euro(heute.umsatz)}</div><div class="unter">gestern ${S.euro(gestern.umsatz)}</div></div>
-        <div class="box kpi"><div class="titel">Verkäufe heute</div><div class="wert">${heute.stueck}</div><div class="unter">gestern ${gestern.stueck}</div></div>
-        <div class="box kpi"><div class="titel">Gewinn heute (netto)</div><div class="wert">${S.euro(heute.gewinn)}</div><div class="unter">nach Einkauf & USt</div></div>
-        <div class="box kpi ${warnLeer ? 'warnung' : ''}"><div class="titel">Nachfüllbedarf</div><div class="wert">${warnFast + warnLeer}</div><div class="unter">${warnLeer} leer · ${warnFast} fast leer</div></div>
+        <div class="kpi"><div class="titel">Umsatz heute</div><div class="wert">${S.euro(heute.umsatz)}</div><div class="unter">gestern ${S.euro(gestern.umsatz)}</div></div>
+        <div class="kpi"><div class="titel">Verkäufe heute</div><div class="wert">${heute.stueck}</div><div class="unter">gestern ${gestern.stueck}</div></div>
+        <div class="kpi"><div class="titel">Gewinn heute (netto)</div><div class="wert">${S.euro(heute.gewinn)}</div><div class="unter">nach Einkauf & USt</div></div>
+        <div class="kpi ${warnLeer ? 'warnung' : ''}"><div class="titel">Nachfüllbedarf</div><div class="wert">${warnFast + warnLeer}</div><div class="unter">${warnLeer} leer · ${warnFast} fast leer</div></div>
       </div>
 
-      <div class="box abschnitt">
+      <div class="abschnitt">
         <div class="abschnitt-kopf"><h2>Automaten</h2>
-          <button class="knopf leise klein" id="simulieren" title="Für die Präsentation: ein zufälliger Kauf passiert">Verkauf simulieren</button></div>
+          <button class="knopf leise" id="simulieren" title="Für die Präsentation: ein zufälliger Kauf passiert">Verkauf simulieren</button></div>
         <div class="tabelle-huelle" tabindex="0" role="region" aria-label="Tabelle, seitlich scrollbar"><table class="tabelle">
           <thead><tr><th>Standort</th><th class="zahl">Verkäufe heute</th><th class="zahl">Umsatz heute</th><th>Füllstand</th><th>Warnungen</th></tr></thead>
           <tbody>${S.alleAutomaten().map(a => {
             const k = kennzahlen(S.verkaeufe(heuteStart(), null, a.id));
             const b = bestandsInfo(a.id);
-            const st = b.leer ? 'leer' : b.fast ? 'fast' : 'ok';
             return `<tr><td>${S.esc(a.name)}</td><td class="zahl">${k.stueck}</td><td class="zahl">${S.euro(k.umsatz)}</td>
-              <td><div style="display:flex;gap:8px;align-items:center">${fuellBalken(b.prozent, st)}<span class="klein leise">${b.prozent}%</span></div></td>
+              <td><div class="fuell-zelle">${fuellBalken(b.prozent, 'gesamt')}<span class="klein leise">${b.prozent} %</span></div></td>
               <td>${b.leer ? `<span class="status leer">${b.leer} leer</span> ` : ''}${b.fast ? `<span class="status fast">${b.fast} fast leer</span>` : ''}${!b.leer && !b.fast ? '<span class="status ok">alles ok</span>' : ''}</td></tr>`;
           }).join('')}</tbody>
         </table></div>
       </div>
 
-      <div class="box abschnitt">
-        <div class="abschnitt-kopf"><h2>Top-Produktwünsche der Kunden</h2></div>
+      <div class="abschnitt">
+        <div class="abschnitt-kopf"><h2>Meistgewünscht</h2></div>
         ${top.length ? `<div class="hbalken">${top.map(w => `
           <div class="zeile"><span class="name" title="${S.esc(w.text)}">${S.esc(w.text)} <span class="leise klein">· ${S.esc((S.automat(w.automat) || { name: 'unbekannt' }).name)}</span></span>
-          <div class="spur"><i style="width:${w.likes / top[0].likes * 100}%"></i></div><span class="zahl">${w.likes} ${S.icon('daumen')}</span></div>`).join('')}</div>`
+          <div class="spur"><i style="width:${w.likes / top[0].likes * 100}%"></i></div><span class="zahl">${w.likes}</span></div>`).join('')}</div>`
           : '<p class="leise">Noch keine Wünsche.</p>'}
       </div>`;
 
@@ -138,24 +139,24 @@
     const packListe = Object.entries(pack).sort((x, y) => y[1] - x[1]);
 
     ziel.innerHTML = `
-      <div class="box abschnitt">
+      <div class="abschnitt">
         <div class="abschnitt-kopf"><h2>Nachfüll-Liste</h2>
-          <button class="knopf klein" id="alle-fuellen" ${packListe.length ? '' : 'disabled'}>Alle Automaten auffüllen</button></div>
-        <p class="leise klein" style="margin-top:-6px">Alle Produkte unter ${S.config.fastLeerGrenze} Stück werden auf ${kap} Stück aufgefüllt.</p>
+          <button class="knopf" id="alle-fuellen" ${packListe.length ? '' : 'disabled'}>Alle Automaten auffüllen</button></div>
+        <p class="leise klein">Alle Produkte unter ${S.config.fastLeerGrenze} Stück werden auf ${kap} Stück aufgefüllt.</p>
         ${packListe.length ? `<ul class="packliste">${packListe.map(([id, n]) => {
           const p = S.produkt(id);
-          return `<li><span>${S.esc(p.name)}</span><strong>${n} Stück</strong></li>`;
+          return `<li>${S.snackBild(p)}<span>${S.esc(p.name)}</span><strong>${n} Stück</strong></li>`;
         }).join('')}</ul>` : '<p class="leise">Alles voll – nichts zu tun.</p>'}
       </div>
       ${S.alleAutomaten().map(a => {
         const b = bestandsInfo(a.id);
         const zeilen = S.sortiment(a.id).map(id => ({ p: S.produkt(id), n: S.bestand(a.id, id) }))
           .sort((x, y) => x.n - y.n);
-        return `<div class="box abschnitt">
+        return `<div class="abschnitt">
           <div class="abschnitt-kopf"><h2>${S.esc(a.name)}</h2>
-            <div style="display:flex;gap:8px;align-items:center"><span class="klein leise">${b.prozent}% voll</span>
-            <button class="knopf leise klein" data-fuellen="${a.id}" ${b.fast || b.leer || b.prozent < 100 ? '' : 'disabled'}>Nachfüllen</button></div></div>
-          ${zeilen.map(({ p, n }) => `<div class="bestand-zeile"><span>${S.esc(p.name)}</span>
+            <div class="voll"><span class="leise">${b.prozent} % voll</span>
+            <button class="knopf leise" data-fuellen="${a.id}" ${b.fast || b.leer || b.prozent < 100 ? '' : 'disabled'}>Nachfüllen</button></div></div>
+          ${zeilen.map(({ p, n }) => `<div class="bestand-zeile">${n ? S.snackBild(p) : S.leeresFach}<span>${S.esc(p.name)}</span>
             ${fuellBalken(Math.round(n / kap * 100), S.status(n))}<span class="anz">${n}/${kap}</span>${S.statusHtml(n)}</div>`).join('')}
         </div>`;
       }).join('')}`;
@@ -201,43 +202,43 @@
 
     const wochentag = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
     ziel.innerHTML = `
-      <div class="abschnitt-kopf" style="margin-bottom:12px">
-        <h2 style="font-size:17px">Auswertung</h2>
+      <div class="abschnitt-kopf">
+        <h2>Auswertung</h2>
         <select class="auswahl" id="zeitraum" aria-label="Zeitraum">
           <option value="7" ${statistikTage === 7 ? 'selected' : ''}>Letzte 7 Tage</option>
           <option value="14" ${statistikTage === 14 ? 'selected' : ''}>Letzte 14 Tage</option>
         </select>
       </div>
       <div class="kpis">
-        <div class="box kpi"><div class="titel">Umsatz</div><div class="wert">${S.euro(gesamt.umsatz)}</div></div>
-        <div class="box kpi"><div class="titel">Verkäufe</div><div class="wert">${gesamt.stueck}</div></div>
-        <div class="box kpi"><div class="titel">Gewinn (netto)</div><div class="wert">${S.euro(gesamt.gewinn)}</div></div>
-        <div class="box kpi"><div class="titel">Ø pro Verkauf</div><div class="wert">${S.euro(gesamt.stueck ? gesamt.umsatz / gesamt.stueck : 0)}</div></div>
+        <div class="kpi"><div class="titel">Umsatz</div><div class="wert">${S.euro(gesamt.umsatz)}</div></div>
+        <div class="kpi"><div class="titel">Verkäufe</div><div class="wert">${gesamt.stueck}</div></div>
+        <div class="kpi"><div class="titel">Gewinn (netto)</div><div class="wert">${S.euro(gesamt.gewinn)}</div></div>
+        <div class="kpi"><div class="titel">Ø pro Verkauf</div><div class="wert">${S.euro(gesamt.stueck ? gesamt.umsatz / gesamt.stueck : 0)}</div></div>
       </div>
 
-      <div class="box abschnitt">
+      <div class="abschnitt">
         <h2>Umsatz pro Tag</h2>
         <div class="saeulen">${tage.map((t, i) => {
           const we = t.d.getDay() === 0 || t.d.getDay() === 6;
           const heute = i === tage.length - 1;
           return `<div class="saeule" title="${t.d.toLocaleDateString('de-AT')}: ${S.euro(t.umsatz)}">
-            <span class="wert">${Math.round(t.umsatz)}€</span>
+            <span class="wert">${Math.round(t.umsatz)}<i> €</i></span>
             <div class="balken ${heute ? 'heute' : we ? 'wochenende' : ''}" style="height:${t.umsatz / maxTag * 100}%"></div>
-            <span class="beschr">${heute ? 'Heute' : wochentag[t.d.getDay()] + (statistikTage > 7 ? '' : ' ' + t.d.getDate() + '.')}</span></div>`;
+            <span class="beschr">${heute && statistikTage <= 7 ? 'Heute' : wochentag[t.d.getDay()] + (statistikTage > 7 ? '' : ' ' + t.d.getDate() + '.')}</span></div>`;
         }).join('')}</div>
-        <p class="leise klein">Hellere Balken = Wochenende (Schulen haben dann zu). Heute zählt nur bis jetzt.</p>
+        <p class="leise klein">Helle Balken: Wochenende, Schulen haben dann zu. Roter Balken: heute, zählt nur bis jetzt.</p>
       </div>
 
       <div class="zwei-spalten">
-        <div class="box abschnitt">
-          <h2 style="margin-bottom:12px">Umsatz pro Automat</h2>
+        <div class="abschnitt">
+          <h2>Umsatz pro Automat</h2>
           <div class="hbalken">${proAutomat.map(({ a, k }) => `
             <div class="zeile"><span class="name">${S.esc(a.name)}</span>
             <div class="spur"><i style="width:${k.umsatz / maxAutomat * 100}%"></i></div><span class="zahl">${S.euro(k.umsatz)}</span></div>`).join('')}
           </div>
         </div>
-        <div class="box abschnitt">
-          <h2 style="margin-bottom:12px">Top 10 Produkte</h2>
+        <div class="abschnitt">
+          <h2>Top 10 Produkte</h2>
           <div class="hbalken">${topProdukte.map(([id, n]) => {
             const p = S.produkt(id);
             return `<div class="zeile"><span class="name" title="${S.esc(p.name)}">${S.esc(p.name)}</span>
@@ -246,9 +247,9 @@
         </div>
       </div>
 
-      <div class="box abschnitt">
+      <div class="abschnitt">
         <h2>Verkäufe nach Uhrzeit</h2>
-        <div class="saeulen" style="height:140px">${stunden.slice(von, bis).map((n, i) => `
+        <div class="saeulen niedrig">${stunden.slice(von, bis).map((n, i) => `
           <div class="saeule" title="${von + i}–${von + i + 1} Uhr: ${n} Verkäufe">
             <div class="balken" style="height:${n / maxStunde * 100}%"></div>
             <span class="beschr">${(von + i) % 3 === 0 ? von + i : ''}</span></div>`).join('')}
@@ -263,10 +264,10 @@
   function sortiment(ziel) {
     const automaten = S.alleAutomaten();
     ziel.innerHTML = `
-      <div class="box abschnitt">
+      <div class="abschnitt">
         <div class="abschnitt-kopf"><h2>Sortiment & Preise</h2>
-          <button class="knopf leise klein" id="zuruecksetzen">Demo zurücksetzen</button></div>
-        <p class="leise klein" style="margin-top:-6px">Preis ändern = sofort auf der Kunden-Seite sichtbar. Angebotspreis eintragen = Produkt wird als „Angebot“ markiert (Feld leeren beendet es). Häkchen = Produkt ist in diesem Automaten.
+          <button class="knopf leise" id="zuruecksetzen">Demo zurücksetzen</button></div>
+        <p class="leise klein">Preis ändern = sofort auf der Kunden-Seite sichtbar. Angebotspreis eintragen = Produkt wird als „Angebot“ markiert (Feld leeren beendet es). Häkchen = Produkt ist in diesem Automaten.
           Neu hinzugefügte Produkte sind zuerst leer und müssen nachgefüllt werden.</p>
         <div class="tabelle-huelle" tabindex="0" role="region" aria-label="Tabelle, seitlich scrollbar"><table class="tabelle">
           <thead><tr><th>Produkt</th><th class="zahl">Einkauf netto</th><th class="zahl">Verkauf brutto</th><th class="zahl" title="Angebotspreis – leer lassen für kein Angebot">Angebot</th><th class="zahl">Gewinn/Stk</th><th class="zahl">Marge</th>
@@ -275,7 +276,7 @@
             const gewinn = S.gewinnProStueck(p);
             const marge = gewinn == null ? null : gewinn / (p.preis / (1 + p.ust));
             const geaendert = p.normalPreis != null && (p.originalPreis == null || Math.abs(p.normalPreis - p.originalPreis) > 0.001);
-            return `<tr><td>${S.esc(p.name)}<br><span class="klein leise">${S.portionText(p)} · ${S.esc(p.lieferant)}</span></td>
+            return `<tr><td><div class="mit-bild">${S.snackBild(p)}<span>${S.esc(p.name)}<br><span class="klein leise">${S.portionText(p)} · ${S.esc(p.lieferant)}</span></span></div></td>
               <td class="zahl">${p.einkauf == null ? '<span class="leise">offen</span>' : S.euro(p.einkauf)}</td>
               <td class="zahl"><input type="number" step="0.05" min="0.1" value="${p.normalPreis == null ? '' : p.normalPreis.toFixed(2)}" placeholder="folgt" data-preis="${p.id}" class="${geaendert ? 'geaendert' : ''}" aria-label="Preis ${S.esc(p.name)}"></td>
               <td class="zahl"><input type="number" step="0.05" min="0.1" value="${p.angebot ? p.preis.toFixed(2) : ''}" placeholder="–" data-angebot="${p.id}" class="${p.angebot ? 'geaendert' : ''}" aria-label="Angebotspreis ${S.esc(p.name)}" ${p.normalPreis == null ? 'disabled' : ''}></td>
@@ -363,21 +364,21 @@
     const miete = plan.fixkosten[0];
 
     ziel.innerHTML = `
-      <div class="box abschnitt">
+      <div class="abschnitt">
         <div class="abschnitt-kopf"><h2>Finanzplan Pilotautomat Schule</h2>
-          ${geaendert ? '<button class="knopf leise klein" id="finanz-zurueck">Excel-Werte</button>' : ''}</div>
-        <p class="leise klein" style="margin-top:-6px">Zitzmann AZ500 an einer Schule · 1. Geschäftsjahr · alle Beträge netto · gleiche Formeln wie <code>${S.esc(plan.quelle)}</code>${geaendert ? ' · <strong>Annahmen geändert (nur zum Ausprobieren)</strong>' : ''}</p>
+          ${geaendert ? '<button class="knopf leise" id="finanz-zurueck">Excel-Werte</button>' : ''}</div>
+        <p class="leise klein">Zitzmann AZ500 an einer Schule · 1. Geschäftsjahr · alle Beträge netto · gleiche Formeln wie <code>${S.esc(plan.quelle)}</code>${geaendert ? ' · <strong>Annahmen geändert (nur zum Ausprobieren)</strong>' : ''}</p>
         <p class="fazit ${alleMinus ? 'warnung' : ''}">${fazit}</p>
       </div>
 
       <div class="kpis">
-        <div class="box kpi"><div class="titel">Ø Gewinn je Verkauf</div><div class="wert">${S.euro(r.oDB)}</div><div class="unter">${Math.round(r.oDBProzent * 100)} % vom Nettopreis ${S.euro(r.oNetto)}${r.beteiligung ? ` · nach Schulanteil ${S.euro(r.oNetto * (1 - r.beteiligung) - r.oEinkauf)}` : ''}</div></div>
-        <div class="box kpi ${be > besterTag ? 'warnung' : ''}"><div class="titel">Break-even</div><div class="wert">${beText}</div><div class="unter">Verkäufe pro Schultag nötig</div></div>
-        <div class="box kpi ${gewaehlt.ergebnis < 0 ? 'warnung' : ''}"><div class="titel">Ergebnis Jahr 1</div><div class="wert">${euro0(gewaehlt.ergebnis)}</div><div class="unter">${S.esc(gewaehlt.name)} · ${gewaehlt.proTag} pro Tag</div></div>
-        <div class="box kpi"><div class="titel">Startkapital nötig</div><div class="wert">${euro0(r.startkapitalNoetig)}</div><div class="unter">mindestens, damit das Konto nie ins Minus geht</div></div>
+        <div class="kpi"><div class="titel">Ø Gewinn je Verkauf</div><div class="wert">${S.euro(r.oDB)}</div><div class="unter">${Math.round(r.oDBProzent * 100)} % vom Nettopreis ${S.euro(r.oNetto)}${r.beteiligung ? ` · nach Schulanteil ${S.euro(r.oNetto * (1 - r.beteiligung) - r.oEinkauf)}` : ''}</div></div>
+        <div class="kpi ${be > besterTag ? 'warnung' : ''}"><div class="titel">Break-even</div><div class="wert">${beText}</div><div class="unter">Verkäufe pro Schultag nötig</div></div>
+        <div class="kpi ${gewaehlt.ergebnis < 0 ? 'warnung' : ''}"><div class="titel">Ergebnis Jahr 1</div><div class="wert">${euro0(gewaehlt.ergebnis)}</div><div class="unter">${S.esc(gewaehlt.name)} · ${gewaehlt.proTag} pro Tag</div></div>
+        <div class="kpi"><div class="titel">Startkapital nötig</div><div class="wert">${euro0(r.startkapitalNoetig)}</div><div class="unter">mindestens, damit das Konto nie ins Minus geht</div></div>
       </div>
 
-      <div class="box abschnitt">
+      <div class="abschnitt">
         <h2>Verkäufe pro Schultag im Vergleich zum Break-even</h2>
         <div class="hbalken szenario-balken">${r.szenarien.map((s, i) => `
           <div class="zeile"><span class="name">${S.esc(s.name)}${i === plan.gewaehltesSzenario ? ' <span class="leise klein">· gewählt</span>' : ''}</span>
@@ -387,8 +388,8 @@
         <p class="leise klein">Strich = Break-even bei ${isFinite(be) ? S.zahl(be, 1) : '–'} Verkäufen pro Schultag (laufende Kosten inkl. Abschreibung, ohne einmalige Startkosten).</p>
       </div>
 
-      <div class="box abschnitt">
-        <h2 style="margin-bottom:10px">Ergebnis 1. Jahr – drei Szenarien</h2>
+      <div class="abschnitt">
+        <h2>Ergebnis 1. Jahr – drei Szenarien</h2>
         <div class="tabelle-huelle" tabindex="0" role="region" aria-label="Szenarien Jahr 1, seitlich scrollbar"><table class="tabelle finanz-tabelle">
           <thead><tr><th>Kennzahl</th>${r.szenarien.map((s, i) => `<th class="zahl ${i === plan.gewaehltesSzenario ? 'gewaehlt' : ''}">${S.esc(s.name)}</th>`).join('')}</tr></thead>
           <tbody>
@@ -406,9 +407,9 @@
         </table></div>
       </div>
 
-      <div class="box abschnitt">
+      <div class="abschnitt">
         <h2>Kontostand im 1. Jahr</h2>
-        <p class="leise klein" style="margin-top:4px">Szenario ${S.esc(gewaehlt.name)} (${gewaehlt.proTag} Verkäufe pro Schultag), Startkapital ${euro0(plan.startkapital || 0)}. Im Sommer sind Schulferien: keine Verkäufe, aber Fixkosten.</p>
+        <p class="leise klein">Szenario ${S.esc(gewaehlt.name)} (${gewaehlt.proTag} Verkäufe pro Schultag), Startkapital ${euro0(plan.startkapital || 0)}. Im Sommer sind Schulferien: keine Verkäufe, aber Fixkosten.</p>
         <div class="liqui" role="img" aria-label="Kontostand am Monatsende: ${r.monate.map(m => m.monat + ' ' + euro0(m.ende)).join(', ')}">
           <span class="null-linie" style="top:${nullLinie}%"></span>
           ${r.monate.map(m => {
@@ -432,9 +433,9 @@
         <p class="leise klein">Vereinfachung wie in der Excel-Datei: Wareneinkauf = verkaufte Menge, die Erstbefüllung bleibt als Lager. Keine USt-Zahlungen und Steuern.</p>
       </div>
 
-      <div class="box abschnitt">
+      <div class="abschnitt">
         <h2>Annahmen ausprobieren</h2>
-        <p class="leise klein" style="margin:4px 0 12px">Was wäre, wenn …? Änderungen rechnen sofort neu, werden aber nicht gespeichert. Die festen Werte stehen in <code>finanzen.js</code>.</p>
+        <p class="leise klein">Was wäre, wenn …? Änderungen rechnen sofort neu, werden aber nicht gespeichert. Die festen Werte stehen in <code>finanzen.js</code>.</p>
         <div class="eingaben">
           ${plan.szenarien.map((s, i) => eingabe('fin-sz-' + i, `Verkäufe/Tag ${s.name.toLowerCase()}`, s.verkaeufeProTag, 'Stk', 1, 0)).join('')}
           <label class="eingabe-feld" for="fin-gewaehlt"><span>Szenario für den Kontostand</span>
@@ -447,14 +448,14 @@
       </div>
 
       <div class="zwei-spalten">
-        <div class="box abschnitt">
-          <h2 style="margin-bottom:10px">Gründungskosten</h2>
+        <div class="abschnitt">
+          <h2>Gründungskosten</h2>
           <ul class="kosten-liste">${plan.gruendung.map(g => `<li><span>${S.esc(g.name)}${g.offen ? ' <span class="status fast">offen</span>' : ''}</span><strong>${euro0(g.betrag)}</strong></li>`).join('')}
             <li class="summe"><span>Gesamt</span><strong>${euro0(r.gruendung)}</strong></li></ul>
           <p class="leise klein">Abschreibung: ${euro0(r.abschreibbar)} über ${plan.nutzungsdauerJahre} Jahre = ${euro0(r.abschreibung)} pro Jahr.</p>
         </div>
-        <div class="box abschnitt">
-          <h2 style="margin-bottom:10px">Laufende Kosten pro Monat</h2>
+        <div class="abschnitt">
+          <h2>Laufende Kosten pro Monat</h2>
           <ul class="kosten-liste">${plan.fixkosten.map(f => `<li><span>${S.esc(f.name)}</span><strong>${euro0(f.betrag)}</strong></li>`).join('')}
             <li class="summe"><span>Gesamt</span><strong>${euro0(r.fixMonat)}</strong></li></ul>
           <p class="leise klein">Team-Schätzungen.${r.beteiligung ? ` Dazu kommen ${S.zahl(r.beteiligung * 100)} % vom Nettoumsatz für die Schule.` : ''}</p>
@@ -462,15 +463,15 @@
       </div>
 
       <div class="zwei-spalten">
-        <div class="box abschnitt">
-          <h2 style="margin-bottom:10px">Sortiment im Pilot</h2>
-          <p class="klein" style="margin:0 0 8px">${plan.sortiment.filter(s => s.gewicht > 0).length} Produkte, gewichtet nach den Nennungen in der Umfrage. Ø Verkauf ${S.euro(r.oNetto)}, Ø Einkauf ${S.euro(r.oEinkauf)} (netto).</p>
+        <div class="abschnitt">
+          <h2>Sortiment im Pilot</h2>
+          <p class="klein">${plan.sortiment.filter(s => s.gewicht > 0).length} Produkte, gewichtet nach den Nennungen in der Umfrage. Ø Verkauf ${S.euro(r.oNetto)}, Ø Einkauf ${S.euro(r.oEinkauf)} (netto).</p>
           <ul class="hinweis-liste">${plan.sortiment.filter(s => s.hinweis).map(s =>
             `<li><span class="status ${s.gewicht ? 'fast' : 'leer'}">${s.gewicht ? 'prüfen' : 'nicht dabei'}</span><span><strong>${S.esc(s.name)}</strong> – ${S.esc(s.hinweis)}</span></li>`).join('')}</ul>
           <p class="leise klein">Gerechnet mit dem Startsortiment aus dem Businessplan. Die neuen Produkte in der App sind nicht eingerechnet, weil noch Preise fehlen.</p>
         </div>
-        <div class="box abschnitt">
-          <h2 style="margin-bottom:10px">Noch offen im Finanzplan</h2>
+        <div class="abschnitt">
+          <h2>Noch offen im Finanzplan</h2>
           <ul class="hinweis-liste">${plan.offenePunkte.map(t => `<li><span class="status fast">offen</span><span>${S.esc(t)}</span></li>`).join('')}</ul>
         </div>
       </div>`;

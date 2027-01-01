@@ -3,83 +3,118 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PICKD – Gesunde Snackautomaten</title>
-  <meta name="theme-color" content="#172b24">
-  <!-- App-Icons & Homescreen (PWA). ?v=2 erhöhen, wenn die Icons wieder getauscht werden -->
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
-  <link rel="manifest" href="manifest.webmanifest?v=2">
+  <title>PICKD – Was ist heute drin?</title>
+  <meta name="description" content="Sieh am Handy, was gerade im Snackautomaten ist und was es kostet.">
+  <meta name="theme-color" content="#c6f46b">
+  <!-- App-Icons & Homescreen (PWA). ?v=3 erhöhen, wenn die Icons wieder getauscht werden -->
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="manifest.webmanifest?v=3">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="PICKD">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="kopf">
-    <a class="marke" href="#/">
-      <img data-logo alt="">
-      <span><span class="marke-name" data-firmenname>PICKD</span><span class="marke-slogan" data-slogan></span></span>
-    </a>
-    <a class="kopf-link" href="betreiber.html">Betreiber</a>
+    <a class="marke" href="#/" aria-label="PICKD Startseite"><i class="zeichen"></i><span data-firmenname>PICKD.</span></a>
+    <nav><a href="#finden">Automaten</a><a href="#wuensche">Wünsche</a><a href="betreiber.html">Betreiber</a></nav>
   </header>
 
-  <main class="inhalt">
-    <!-- Einstieg: nur auf der Startseite sichtbar (siehe style.css) -->
-    <div class="einstieg">
-      <h1>Snacks, die zu dir passen.</h1>
-      <p>Schau vor dem Kauf, was im Automaten ist, was es kostet und was drinsteckt.</p>
-    </div>
+  <!-- Ansicht 1: Startseite -->
+  <main id="ansicht-karte">
+    <section class="held">
+      <div class="held-text">
+        <h1>Was ist heute drin?</h1>
+        <p>Sieh am Handy, was gerade im Automaten ist und was es kostet.</p>
+        <label class="ort"><span>Automat</span>
+          <select id="ort-wahl" aria-label="Automat auswählen"></select></label>
+      </div>
+      <div class="held-bild" id="automat-bild"></div>
+    </section>
 
-    <!-- Produktsuche (gilt für Karte und Automaten-Ansicht) -->
-    <div class="suche">
-      <input class="eingabe" type="search" id="suche" placeholder="Produkt suchen, z.B. Skyr oder Riegel" aria-label="Produkt suchen" autocomplete="off">
-    </div>
-
-    <!-- Ansicht 1: Karte mit allen Automaten -->
-    <section id="ansicht-karte">
-      <div class="filterleiste" data-filterleiste></div>
-      <div class="karten-layout">
-        <div id="karte" aria-label="Karte mit allen PICKD-Automaten"></div>
-        <div class="automaten-liste">
+    <section class="ruhig" id="finden">
+      <h2>Automaten finden</h2>
+      <input type="search" id="suche" data-suche placeholder="Produkt suchen, z. B. Skyr" aria-label="Produkt suchen" autocomplete="off">
+      <div class="filter" data-filterleiste></div>
+      <div class="finden-raster">
+        <div>
           <div class="liste-kopf">
-            <p class="liste-titel" id="liste-titel">Alle Automaten</p>
-            <button class="knopf leise klein" id="standort-knopf" type="button">Nächster Automat</button>
+            <p id="liste-titel" role="status">Alle Automaten</p>
+            <button class="link" id="standort-knopf" type="button">Nächster Automat</button>
           </div>
-          <p class="standort-hinweis versteckt" id="standort-hinweis" role="status"></p>
-          <div id="automaten-liste" style="display:grid;gap:10px"></div>
+          <p class="versteckt" id="standort-hinweis" role="status"></p>
+          <div id="automaten-liste"></div>
         </div>
+        <div id="karte" aria-label="Karte mit allen PICKD-Automaten"></div>
       </div>
     </section>
 
-    <!-- Ansicht 2: ein einzelner Automat -->
-    <section id="ansicht-automat" class="versteckt">
-      <button class="zurueck" onclick="location.hash = '#/'">← Zur Karte</button>
-      <div id="automat-kopf"></div>
-      <div class="filterleiste" data-filterleiste></div>
-      <div id="automat-produkte"></div>
-      <div id="automat-wuensche"></div>
+    <section class="ruhig zwei ton" id="wuensche">
+      <div>
+        <h2>Produkt wünschen</h2>
+        <p>Was fehlt dir im Automaten <span id="wunsch-ort"></span>?</p>
+      </div>
+      <div>
+        <form class="wunsch-formular" id="wunsch-formular">
+          <input id="wunsch-text" maxlength="60" required autocomplete="off" placeholder="Dein Wunsch" aria-label="Produktwunsch">
+          <button type="submit">Wünschen</button>
+        </form>
+        <ul class="wunsch-liste" id="wunsch-start"></ul>
+      </div>
     </section>
+
+    <section class="ruhig zwei">
+      <div>
+        <h2>Über PICKD</h2>
+        <p>PICKD ist ein Schulprojekt der Klasse 3IK an der HAK St. Pölten.</p>
+      </div>
+      <div class="foto" role="img" aria-label="Platzhalter für ein Teamfoto">Platzhalter: Teamfoto, Querformat</div>
+    </section>
+  </main>
+
+  <!-- Ansicht 2: ein einzelner Automat -->
+  <main id="ansicht-automat" class="versteckt">
+    <section class="auto-kopf">
+      <div id="automat-kopf"></div>
+      <div class="guckt" data-guckt></div>
+    </section>
+    <section class="ruhig regale">
+      <div class="suche-zeile">
+        <input type="search" data-suche placeholder="Produkt suchen, z. B. Skyr" aria-label="Produkt in diesem Automaten suchen" autocomplete="off">
+        <div class="filter" data-filterleiste></div>
+      </div>
+      <div id="automat-produkte"></div>
+    </section>
+    <section class="ruhig zwei ton" id="automat-wuensche"></section>
   </main>
 
   <!-- Produkt-Details -->
   <dialog class="detail" id="produkt-dialog">
-    <button class="schliessen" aria-label="Schließen" onclick="this.closest('dialog').close()">✕</button>
-    <div class="detail-inhalt" id="produkt-detail"></div>
+    <button class="schliessen" onclick="this.closest('dialog').close()">Schließen</button>
+    <div id="produkt-detail"></div>
   </dialog>
 
-  <footer class="fuss">Demo-Version · Standorte sind Beispiele, Bestand und Verkäufe sind simuliert · Kartendaten © OpenStreetMap</footer>
+  <footer>
+    <div class="guckt" data-guckt></div>
+    <p><b>PICKD.</b> <span data-slogan></span></p>
+    <p>Demo-Version. Standorte sind Beispiele, Bestand, Verkäufe und Wünsche sind simuliert. Kartendaten © OpenStreetMap.</p>
+    <a href="betreiber.html">Betreiber</a>
+  </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="config.js"></script>
   <script src="data.js"></script>
   <script src="store.js"></script>
   <script src="gemeinsam.js"></script>
+  <script src="zeichnungen.js"></script>
+  <script src="start.js"></script>
   <script src="kunde.js"></script>
 </body>
 </html>
