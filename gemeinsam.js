@@ -23,12 +23,16 @@
     document.title = document.title.replace('PICKD', S.config.firmenname);
   };
 
-  /* Produktbild: falls in data.js ein "bild" eingetragen ist, wird es
-     verwendet, sonst das Emoji als Platzhalter */
+  /* Produktfoto (bild in data.js) oder die Zeichnung aus zeichnungen.js */
   S.produktBild = function (p) {
-    return p.bild
-      ? `<div class="produkt-bild"><img src="${S.esc(p.bild)}" alt=""></div>`
-      : `<div class="produkt-bild" aria-hidden="true">${p.emoji || '🛒'}</div>`;
+    return p.bild ? `<img src="${S.esc(p.bild)}" alt="">` : S.snackBild(p);
+  };
+
+  /* Liste der Produktwünsche mit „Will ich auch“ */
+  S.wunschZeilen = function (liste) {
+    return liste.map(w => `<li><span>${S.esc(w.text)}</span>
+      <button type="button" data-like="${w.id}" aria-pressed="${S.wunschGeliked(w.id)}" aria-label="Will ich auch: ${S.esc(w.text)}, ${w.likes} Stimmen">${S.wunschGeliked(w.id) ? 'Dabei' : 'Will ich auch'} · ${w.likes}</button></li>`).join('') ||
+      '<li><span>Noch keine Wünsche</span></li>';
   };
 
   S.labelsHtml = function (p) {
@@ -56,9 +60,9 @@
   };
 
   S.FILTER = [
-    { key: 'protein', text: 'High Protein', emoji: '💪' },
-    { key: 'zuckerfrei', text: 'Zuckerfrei', emoji: '🚫🍬' },
-    { key: 'vegan', text: 'Vegan', emoji: '🌱' },
-    { key: 'gekuehlt', text: 'Gekühlt', emoji: '❄️' }
+    { key: 'protein', text: 'High Protein' },
+    { key: 'zuckerfrei', text: 'Zuckerfrei' },
+    { key: 'vegan', text: 'Vegan' },
+    { key: 'gekuehlt', text: 'Gekühlt' }
   ];
 })();

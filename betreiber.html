@@ -4,70 +4,66 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PICKD – Betreiber</title>
-  <meta name="theme-color" content="#172b24">
-  <!-- App-Icons & Homescreen (PWA). ?v=2 erhöhen, wenn die Icons wieder getauscht werden -->
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
-  <link rel="manifest" href="manifest.webmanifest?v=2">
+  <meta name="theme-color" content="#c6f46b">
+  <!-- App-Icons & Homescreen (PWA). ?v=3 erhöhen, wenn die Icons wieder getauscht werden -->
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="manifest.webmanifest?v=3">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="PICKD">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="betreiber.css">
 </head>
 <body>
   <header class="kopf">
-    <a class="marke" href="index.html">
-      <img data-logo alt="">
-      <span><span class="marke-name" data-firmenname>PICKD</span><span class="marke-slogan">Betreiber-Bereich</span></span>
-    </a>
-    <div style="display:flex;gap:8px">
-      <a class="kopf-link" href="index.html" aria-label="Kunden-Ansicht">Kunden<span class="nur-breit">-Ansicht</span></a>
-      <button class="kopf-link versteckt" id="abmelden">Abmelden</button>
-    </div>
+    <a class="marke" href="index.html" aria-label="PICKD Startseite"><i class="zeichen"></i><span data-firmenname>PICKD.</span></a>
+    <nav><a href="index.html">Kunden-Ansicht</a><button class="versteckt" id="abmelden">Abmelden</button></nav>
   </header>
 
   <!-- Login -->
-  <main class="inhalt" id="login-ansicht">
-    <form class="box login" id="login-form">
-      <img data-logo-hell alt="" class="login-logo">
-      <h1>Betreiber-Login</h1>
-      <p class="leise">Verwaltung der PICKD-Automaten</p>
+  <main class="login-seite" id="login-ansicht">
+    <form class="login" id="login-form">
+      <h1>Betreiber</h1>
       <label for="passwort">Passwort</label>
-      <input class="eingabe" type="password" id="passwort" autocomplete="current-password" required>
-      <p class="fehler versteckt" id="login-fehler">Falsches Passwort.</p>
+      <input type="password" id="passwort" autocomplete="current-password" required>
+      <p class="fehler versteckt" id="login-fehler" role="alert">Falsches Passwort.</p>
       <button class="knopf" type="submit">Anmelden</button>
-      <p class="leise klein">Demo-Login – das Passwort steht in <code>config.js</code>.</p>
+      <p class="klein">Demo-Login. Das Passwort steht in <code>config.js</code>.</p>
     </form>
+    <div class="guckt" data-guckt></div>
   </main>
 
   <!-- Betreiber-Bereich -->
-  <main class="inhalt versteckt" id="app-ansicht">
-    <h1 class="sr-only">Betreiber-Bereich</h1>
-    <nav class="tabs" role="tablist">
-      <button role="tab" data-tab="uebersicht">📊 Übersicht</button>
-      <button role="tab" data-tab="bestand">📦 Bestand</button>
-      <button role="tab" data-tab="statistik">📈 Statistik</button>
-      <button role="tab" data-tab="sortiment">🛒 Sortiment</button>
-      <button role="tab" data-tab="finanzen">💶 Finanzen</button>
-    </nav>
+  <main class="versteckt" id="app-ansicht">
+    <div class="betreiber-kopf">
+      <h1>Betreiber</h1>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="uebersicht">Übersicht</button>
+        <button role="tab" data-tab="bestand">Bestand</button>
+        <button role="tab" data-tab="statistik">Statistik</button>
+        <button role="tab" data-tab="sortiment">Sortiment</button>
+        <button role="tab" data-tab="finanzen">Finanzen</button>
+      </nav>
+    </div>
     <section id="tab-inhalt"></section>
   </main>
 
   <div class="toast versteckt" id="toast" role="status"></div>
 
-  <footer class="fuss">Demo-Version · Standorte sind Beispiele, Bestand und Verkäufe sind simuliert</footer>
+  <footer class="betreiber-fuss">Demo-Version. Standorte sind Beispiele, Bestand und Verkäufe sind simuliert.</footer>
 
   <script src="config.js"></script>
   <script src="data.js"></script>
   <script src="finanzen.js"></script>
   <script src="store.js"></script>
   <script src="gemeinsam.js"></script>
+  <script src="zeichnungen.js"></script>
   <script src="betreiber.js"></script>
 </body>
 </html>

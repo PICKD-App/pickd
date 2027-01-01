@@ -1,305 +1,190 @@
 /* =========================================================
-   PICKD – Layout (Farben & Schrift kommen aus theme.css)
+   PICKD – Layout (Kunden-Seite und gemeinsame Bausteine)
+   Farben und Schrift stehen in theme.css
    ========================================================= */
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body {
-  font-family: var(--schrift);
-  background: var(--farbe-hintergrund);
-  color: var(--farbe-text);
-  font-size: 15px;
-  line-height: 1.45;
-  -webkit-font-smoothing: antialiased;
-}
-h1, h2, h3 { font-family: var(--schrift-titel); line-height: 1.2; margin: 0; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 12px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--tinte); font: 500 18px/1.45 var(--schrift); overflow-x: clip; }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2 { font-weight: 900; line-height: .88; letter-spacing: -.03em; text-wrap: balance; }
+h1 { font-size: clamp(74px, 21vw, 100px); }
+a { color: inherit; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
-a { color: var(--farbe-primaer); }
+:focus-visible { outline: 4px solid var(--rot); outline-offset: 3px; }
 .versteckt { display: none !important; }
-/* nur für Screenreader sichtbar */
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-/* deutlicher Tastatur-Fokus in Markenfarbe (nur bei Tastatur, nicht bei Klick) */
-:focus-visible { outline: 2px solid var(--farbe-primaer); outline-offset: 2px; }
-.kopf :focus-visible { outline-color: var(--farbe-akzent); }
-.eingabe:focus-visible { outline-offset: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+section { padding: clamp(72px, 10vw, 160px) var(--rand); }
+section p { font-size: clamp(20px, 1.8vw, 28px); line-height: 1.3; max-width: 30ch; }
+svg text { font-family: var(--schrift); font-weight: 800; letter-spacing: -.02em; }
 
-/* ---------- Kopfzeile ---------- */
-.kopf {
-  position: sticky; top: 0; z-index: 1000;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 10px 16px;
-  background: var(--farbe-primaer); color: #fff;
-}
-.marke { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
-.marke img { height: 38px; width: auto; display: block; }
-.marke-name { font-weight: 800; font-size: 22px; letter-spacing: -.01em; line-height: 1; display: block; }
-.marke-akzent { color: var(--farbe-akzent); }
-.marke-slogan { font-size: 11px; opacity: .85; display: block; font-weight: 400; letter-spacing: .32em; margin-top: 3px; white-space: nowrap; }
-@media (max-width: 420px) { .marke-slogan { letter-spacing: .18em; } }
-@media (max-width: 480px) { .nur-breit { display: none; } }
-.kopf-link {
-  color: #fff; text-decoration: none; font-size: 13px; white-space: nowrap;
-  padding: 7px 12px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px;
-  background: transparent;
-}
-.kopf-link:hover { background: rgba(255,255,255,.12); }
+/* Kopf */
+.kopf { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--rand); }
+.kopf a { text-decoration: none; white-space: nowrap; }
+.marke { display: flex; align-items: center; gap: 7px; font-size: 27px; font-weight: 900; letter-spacing: -.025em; }
+.zeichen { width: 27px; height: 27px; background: var(--tinte); -webkit-mask: url(pickd-zeichen.png) center/contain no-repeat; mask: url(pickd-zeichen.png) center/contain no-repeat; }
+.kopf nav { display: flex; gap: clamp(16px, 2.6vw, 40px); font-weight: 700; }
+.kopf nav a { padding: 10px 0; }
+.kopf nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
 
-.inhalt { max-width: 1200px; margin: 0 auto; padding: 16px; }
-.fuss { text-align: center; color: var(--farbe-text-leise); font-size: 12px; padding: 24px 16px 32px; }
+/* Einstieg mit Automat */
+.held { background: var(--lime); padding-top: 92px; padding-bottom: 0; }
+.held-text p { margin: 18px 0 20px; }
+.ort { display: inline-flex; align-items: baseline; gap: 10px; border-bottom: 4px solid var(--tinte); font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+.ort span { display: none; }
+.ort select { appearance: none; border: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M2 2l8 8 8-8' fill='none' stroke='%2324102e' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right center/18px no-repeat; padding: 6px 32px 6px 0; min-height: 44px; border-radius: 0; font-weight: 800; cursor: pointer; }
+.held-bild { margin: 14px auto 0; max-width: 460px; text-align: center; }
+.held-bild svg { display: block; width: calc(100% + 24px); margin: 0 -12px; overflow: visible; }
+.fach { cursor: pointer; outline-offset: -3px; }
+.ware { transition: transform .18s cubic-bezier(.3, 1.8, .5, 1); }
+.fach:hover .ware, .fach:focus-visible .ware { transform: translateY(-5px) rotate(-5deg); }
+.alle { display: inline-block; padding: 14px 0 34px; font-weight: 800; font-size: 20px; text-decoration-thickness: 3px; text-underline-offset: 5px; }
 
-/* ---------- Filter-Chips ---------- */
-.filterleiste { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-/* Handy: Filter in einer Zeile zum Wischen statt drei Zeilen übereinander */
-@media (max-width: 600px) {
-  .filterleiste {
-    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
-    margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px;
-  }
-  .filterleiste::-webkit-scrollbar { display: none; }
-  .chip { flex: 0 0 auto; white-space: nowrap; }
-}
-.chip {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 7px 13px; border-radius: 999px;
-  border: 1px solid var(--farbe-rand); background: var(--farbe-karte);
-  font-size: 14px; font-weight: 500;
-}
-.chip[aria-pressed="true"] { background: var(--farbe-akzent); border-color: var(--farbe-akzent); color: var(--farbe-akzent-text); font-weight: 600; }
-.chip-leeren { border-style: dashed; color: var(--farbe-text-leise); }
+/* Alles unter dem Automaten: ruhiger Aufbau, zarte Farben, die gezeichneten Snacks als Leitmotiv */
+.ruhig { padding-block: clamp(56px, 6vw, 88px); }
+.ton { background: var(--lila-hell); }
+.ruhig h2 { font-size: clamp(36px, 3.6vw, 54px); font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
+.ruhig p { font-size: 18px; line-height: 1.45; max-width: none; }
+.ruhig h2 + p { margin-top: 10px; color: var(--leise); max-width: 34ch; }
+.ruhig input { width: 100%; height: 58px; border: 2.5px solid var(--tinte); border-radius: 16px; background: #fff; padding: 0 18px; font-size: 18px; outline: 0; appearance: none; }
+.ruhig input::placeholder { color: var(--leise); opacity: 1; }
+.ruhig input:focus { border-color: var(--tinte); box-shadow: 0 0 0 4px var(--lime); }
+.link { flex: none; border: 0; background: none; padding: 10px 0; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
-/* ---------- Einstieg (nur Startseite) ---------- */
-.einstieg { margin: 4px 0 14px; }
-.einstieg h1 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
-.einstieg p { margin: 4px 0 0; color: var(--farbe-text-leise); max-width: 60ch; }
-.inhalt:has(#ansicht-karte.versteckt) .einstieg { display: none; }
-@media (min-width: 900px) { .einstieg h1 { font-size: 30px; } }
-@media (max-width: 350px) { .einstieg h1 { font-size: 21px; } }
+.ruhig [data-suche] { margin-top: 24px; }
+.filter { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 8px; }
+.filter button { border: 0; background: none; padding: 10px 0; min-height: 44px; font-size: 18px; font-weight: 600; color: var(--tinte); }
+.filter button:hover { text-decoration: underline; text-underline-offset: 5px; }
+.filter [aria-pressed=true] { color: var(--tinte); font-weight: 700; background: var(--lime); border-radius: 12px; padding-inline: 9px; margin-inline: -9px; }
+.filter .chip-leeren { text-decoration: underline; text-underline-offset: 4px; }
+.finden-raster { display: grid; gap: 28px; margin-top: 20px; }
+.liste-kopf { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.liste-kopf p { font-weight: 700; }
+#standort-hinweis { color: var(--leise); padding-bottom: 12px; }
+.automat-karte { display: grid; align-items: end; border-bottom: 4px solid var(--tinte); padding-top: 20px; text-decoration: none; }
+.automat-karte > div:first-child { grid-area: 1 / 1; padding-bottom: 14px; }
+.automat-karte .ampel { max-width: calc(100% - 130px); min-height: 48px; align-content: end; }
+.auslage { grid-area: 1 / 1; justify-self: end; display: flex; align-items: end; }
+.auslage svg { display: block; width: 40px; margin-bottom: -2px; transition: transform .18s cubic-bezier(.3, 1.8, .5, 1); }
+.auslage svg:nth-child(n+4) { display: none; }
+.automat-karte:hover .auslage svg { transform: translateY(-4px); }
+.automat-karte .titel { font-size: 23px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.automat-karte .info { font-size: 16px; color: var(--leise); }
+.automat-karte:hover .titel { text-decoration: underline; text-underline-offset: 4px; }
+.automat-karte.gedimmt { opacity: .5; }
+.ampel { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; font-size: 16px; }
+.punkt { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--ok); }
+.punkt.fast { background: var(--fast); } .punkt.leer { background: #fff; box-shadow: inset 0 0 0 2px var(--leer); }
+.leer-hinweis { padding: 14px 0; color: var(--leise); }
 
-/* ---------- Suche ---------- */
-.suche { margin-bottom: 12px; display: flex; }
-.suche .eingabe { padding: 11px 16px; font-size: 15px; background: var(--farbe-karte); }
+#karte { height: 340px; border-radius: 16px; background: #ecf7d2; border: 4px solid var(--tinte); font: inherit; isolation: isolate; }
+#karte .leaflet-control-attribution { font-size: 12px; }
+#wunsch-ort { white-space: nowrap; }
+#karte .leaflet-tile-pane { filter: grayscale(1) sepia(1) hue-rotate(38deg) saturate(1.35) contrast(.8) brightness(1.13); }
+#karte [title^="HAK"] { z-index: 1000 !important; } /* Pilotautomat liegt sonst hinter der HTL */
+.pin-huelle { background: none; border: 0; }
+/* Pins: kleine Automaten mit der Zahl der Produkte im Fenster */
+.pin { position: relative; width: 40px; height: 47px; margin: -3px 2px 0; padding: 17px 4px 5px; background: radial-gradient(circle at 13px 9px, var(--tinte) 2px, #fff 2.5px 5px, transparent 5.5px), radial-gradient(circle at 24px 9px, var(--tinte) 2px, #fff 2.5px 5px, transparent 5.5px), var(--rot); border: 3px solid var(--tinte); border-radius: 10px; }
+.pin::after { content: ""; position: absolute; left: 7px; right: 7px; top: 100%; height: 9px; border: solid var(--tinte); border-width: 0 4px; }
+.pin b { display: grid; place-items: center; height: 100%; border-radius: 4px; background: #fff; font: 800 15px/1 var(--schrift); color: var(--tinte); }
+.pin.gedimmt { opacity: .4; }
+.ich-punkt { width: 18px; height: 18px; border-radius: 50%; background: var(--rot); border: 3px solid #fff; }
 
-/* ---------- Karte + Liste ---------- */
-.karten-layout { display: grid; gap: 16px; }
-#karte {
-  height: 46vh; min-height: 300px; border-radius: var(--radius);
-  box-shadow: var(--schatten); z-index: 1;
-}
-.automaten-liste { display: grid; gap: 10px; align-content: start; }
-.liste-titel { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--farbe-text-leise); margin: 0 0 2px; }
-.liste-kopf { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.standort-hinweis { font-size: 13px; color: var(--farbe-text-leise); margin: 0; }
-.entfernung { font-weight: 600; color: var(--farbe-primaer); }
-.automat-karte.naechster { border-color: var(--farbe-akzent); box-shadow: 0 0 0 2px var(--farbe-akzent), var(--schatten); }
-.ich-punkt {
-  width: 18px; height: 18px; border-radius: 50%; background: #2a7de1;
-  border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(42,125,225,.25), 0 2px 6px rgba(0,0,0,.3);
-}
+.zwei { display: grid; gap: 24px; }
+.wunsch-formular { display: flex; gap: 10px; }
+.wunsch-formular button { flex: none; height: 58px; border: 2.5px solid var(--tinte); border-radius: 16px; background: var(--rot); padding: 0 22px; font-weight: 700; }
+.wunsch-liste { list-style: none; margin-top: 12px; }
+.wunsch-liste li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 2px solid #cfc0ee; font-size: 20px; font-weight: 700; }
+.wunsch-liste li button { flex: none; border: 0; background: none; min-height: 44px; padding: 0; font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
+.wunsch-liste li [aria-pressed=true] { text-decoration: none; }
+.foto { display: grid; place-content: center; text-align: center; padding: 24px; aspect-ratio: 16 / 9; border-radius: 20px; border: 3px dashed #a997c9; background: #faf8ff; color: var(--leise); }
+
+/* Fuß */
+footer { position: relative; background: var(--lime); border-top: 4px solid var(--tinte); margin-top: 120px; padding: 40px var(--rand) 36px; font-size: 16px; display: grid; gap: 8px; }
+footer b { font-weight: 900; font-size: 28px; letter-spacing: -.03em; margin-right: 6px; }
+footer .guckt { bottom: 100%; width: 200px; }
+body:has(#ansicht-karte.versteckt) footer { margin-top: 0; }
+body:has(#ansicht-karte.versteckt) footer .guckt { display: none; }
+
+/* Automaten-Ansicht: grüner Kopf, darunter Regale mit Preisschiene */
+.auto-kopf { position: relative; background: var(--lime); border-bottom: 4px solid var(--tinte); padding-top: 92px; padding-bottom: 36px; }
+.auto-kopf h1 { font-size: clamp(38px, 12.4vw, 72px); line-height: .92; margin: 6px 0 16px; }
+.auto-kopf p { max-width: 60ch; font-size: 18px; line-height: 1.4; }
+.auto-kopf .ampel { margin-top: 14px; font-size: 18px; font-weight: 700; }
+.auto-kopf .punkt.leer { background: none; box-shadow: inset 0 0 0 2px var(--tinte); }
+.auto-kopf .link { display: inline-flex; align-items: center; font-weight: 700; }
+.guckt { position: absolute; bottom: 0; right: var(--rand); width: clamp(140px, 47vw, 190px); }
+.guckt svg { display: block; }
+.regale { padding-top: 40px; }
+.regal-titel, .ruhig h2.regal-titel { font-size: clamp(28px, 2.6vw, 38px); margin: 34px 0 0; }
+.regal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: clip; row-gap: 14px; }
+.produkt-karte { display: flex; flex-direction: column; border: 0; background: none; padding: 0 0 18px; text-align: left; outline-offset: -4px; }
+.produkt-karte .stand { display: block; padding-top: 18px; }
+.stand svg { display: block; height: 124px; margin: 0 auto -5px; transition: transform .18s cubic-bezier(.3, 1.8, .5, 1); }
+.stand img { display: block; height: 124px; margin: 0 auto; object-fit: contain; }
+.produkt-karte:hover .stand svg { transform: translateY(-6px) rotate(-4deg); }
+/* Preisschiene wie im Automaten, läuft bis zum Rand durch */
+.schiene { position: relative; display: block; background: var(--tinte); color: #fff; text-align: center; min-height: 40px; padding: 6px 4px; }
+.regal .produkt-karte:last-child .schiene::after { content: ""; position: absolute; inset: 0 -900% 0 100%; background: inherit; }
+.schiene .preis { color: #fff; font-size: 21px; font-weight: 800; line-height: 28px; }
+.schiene .preis.angebot { color: var(--lime); } .schiene .preis.folgt { font-size: 17px; font-weight: 600; }
+.schiene .preis-alt { font-size: 15px; color: #cfc3d8; }
+.produkt-karte .daten { display: block; padding: 10px 12px 0 0; }
+.produkt-karte .name { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+.produkt-karte .info { display: block; font-size: 16px; line-height: 1.35; color: var(--leise); margin-top: 3px; }
+.produkt-karte .status { margin-top: 4px; }
+.produkt-karte.leer .schiene .preis { color: #b7a9c2; }
+.status { display: inline-flex; align-items: center; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--ok); }
+.status.fast::before { background: var(--fast); } .status.leer::before { background: #fff; box-shadow: inset 0 0 0 2px var(--leer); }
+
+/* Produkt-Details */
+.detail { width: min(540px, calc(100vw - 24px)); max-height: 90dvh; border: 4px solid var(--tinte); border-radius: 28px; padding: 0; color: inherit; overscroll-behavior: contain; }
+.detail::backdrop { background: rgb(36 16 46 / .6); }
+.detail .stand { background: var(--lila-hell); padding-top: 26px; } .detail .stand svg, .detail .stand img { height: 190px; } .detail .stand svg { margin-bottom: -7px; }
+.detail .schiene { min-height: 50px; padding: 8px; } .detail .schiene .preis { font-size: 28px; line-height: 34px; } .detail .schiene .pfand { color: #fff; }
+.detail-text { padding: 20px 24px 28px; }
+.detail h2 { font-size: 36px; line-height: 1; } .detail h3 { font-size: 23px; font-weight: 900; letter-spacing: -.02em; margin: 24px 0 6px; }
+.detail .info { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 0 16px; }
+.schliessen { position: sticky; top: 12px; z-index: 2; display: block; margin: 12px 12px -56px auto; height: 44px; padding: 0 14px; border: 2.5px solid var(--tinte); border-radius: 14px; background: #fff; font-weight: 700; }
+.tabelle { width: 100%; border-collapse: collapse; } .tabelle th { font-size: 15px; font-weight: 600; text-align: left; color: var(--leise); } .tabelle .zahl { text-align: right; font-variant-numeric: tabular-nums; }
+.detail td { border-top: 2px solid var(--tinte); padding: 7px 0; } .detail td.zahl { white-space: nowrap; } .detail th.zahl { padding-left: 14px; }
+.hervor { font-weight: 800; } .quelle { font-size: 15px; color: var(--leise); margin-top: 8px; } .quelle.ungeprueft::before { content: "⚠\FE0E  "; }
+.nw-folgen { color: var(--leise); }
+.favorit-knopf { border: 0; background: none; padding: 0; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.labels { display: flex; flex-wrap: wrap; gap: 4px 16px; font-weight: 700; margin-top: 10px; } .label.angebot { background: var(--lime); padding: 0 8px; border-radius: 6px; }
+.preis { font-weight: 800; } .pfand { font-size: 15px; } .preis-block > * { margin: 0 4px; }
+.verfuegbar-liste { list-style: none; } .verfuegbar-liste a { display: flex; justify-content: space-between; gap: 12px; border-top: 2px solid var(--tinte); padding: 10px 0; text-decoration: none; font-weight: 700; }
+
+/* Laptop */
 @media (min-width: 900px) {
-  .karten-layout { grid-template-columns: 1.5fr 1fr; }
-  #karte { height: calc(100vh - 230px); }
-  .automaten-liste { max-height: calc(100vh - 230px); overflow-y: auto; padding-right: 4px; }
+  .kopf { padding-block: 24px; } .marke { font-size: 34px; } .zeichen { width: 34px; height: 34px; } .kopf nav { font-size: 20px; }
+  .held { display: grid; grid-template-columns: minmax(0, 1fr) clamp(400px, 37vw, 560px); gap: 3vw; align-items: center; padding-top: 84px; min-height: min(100vh, 900px); }
+  .held h1 { font-size: clamp(100px, 14.6vw, 250px); line-height: .82; }
+  .held-text { padding-bottom: 40px; } .held-text p { margin: 34px 0 26px; }
+  .ort { font-size: 32px; }
+  .held-bild { max-width: none; margin: 0; } .held-bild svg { width: 100%; margin: 0; max-height: calc(100vh - 150px); min-height: 600px; }
+  .alle { padding: 8px 0 22px; }
+  .finden-raster { grid-template-columns: 1fr 1fr; gap: 48px; }
+  #karte { height: auto; min-height: 520px; max-height: 640px; } /* höher: der oberste Pin würde angeschnitten */
+  .automat-karte .info, .automat-karte .ampel { max-width: calc(100% - 166px); min-height: 0; }
+  .auslage svg { width: 50px; }
+  footer .guckt { width: 250px; }
+  .zwei { grid-template-columns: 1fr 1fr; gap: 0 48px; }
 }
-
-.box {
-  background: var(--farbe-karte); border-radius: var(--radius);
-  box-shadow: var(--schatten); border: 1px solid var(--farbe-rand);
+@media (min-width: 620px) { .regal { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .auto-kopf { padding-top: 104px; padding-bottom: 40px; padding-right: calc(var(--rand) + 340px); }
+  .auto-kopf h1 { font-size: clamp(60px, 7vw, 120px); line-height: .9; margin: 6px 0 18px; }
+  .guckt { width: 310px; }
+  .regal { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stand svg, .stand img { height: 156px; }
+  .suche-zeile { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; align-items: center; } .suche-zeile [data-suche] { margin-top: 0; } .suche-zeile .filter { margin-top: 0; }
 }
-.automat-karte {
-  display: flex; gap: 12px; align-items: center; width: 100%; text-align: left;
-  padding: 12px 14px; color: inherit;
+@media (max-width: 899px) { .kopf nav a:nth-child(2) { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (min-width: 1200px) {
+  .automat-karte .info, .automat-karte .ampel { max-width: calc(100% - 212px); }
+  .auslage svg:nth-child(4) { display: block; }
 }
-.automat-karte:hover { border-color: var(--farbe-primaer); }
-.automat-karte.gedimmt { background: var(--farbe-hintergrund); box-shadow: none; }
-.automat-karte.gedimmt .typ-icon { opacity: .45; filter: grayscale(1); }
-.automat-karte.gedimmt .titel { color: var(--farbe-text-leise); }
-.typ-icon {
-  flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px;
-  display: grid; place-items: center; font-size: 22px; background: var(--farbe-primaer-hell);
-}
-.automat-karte .titel { font-weight: 650; }
-.automat-karte .info { font-size: 13px; color: var(--farbe-text-leise); }
-.automat-karte .pfeil { margin-left: auto; color: var(--farbe-text-leise); font-size: 20px; }
-
-.ampel { display: flex; gap: 10px; font-size: 12.5px; margin-top: 4px; flex-wrap: wrap; }
-.ampel span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-/* Handy: alle drei Ampel-Werte in einer Zeile */
-@media (max-width: 480px) {
-  .automat-karte { gap: 10px; padding: 12px; }
-  .automat-karte .ampel { gap: 4px 8px; font-size: 12px; letter-spacing: -.01em; }
-  .automat-karte .ampel span { gap: 3px; }
-  .automat-karte .punkt { width: 7px; height: 7px; }
-}
-@media (max-width: 380px) {
-  .automat-karte { gap: 8px; padding: 12px 10px; }
-  .automat-karte .typ-icon { width: 36px; height: 36px; font-size: 19px; }
-  .automat-karte .ampel { column-gap: 6px; font-size: 11.5px; }
-}
-.punkt { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-.punkt.ok { background: var(--farbe-ok); } .punkt.fast { background: var(--farbe-fast); } .punkt.leer { background: var(--farbe-leer); }
-
-/* Pins auf der Karte */
-.pin-huelle { background: none; border: none; }
-.pin {
-  position: relative; width: 44px; height: 44px; border-radius: 50% 50% 50% 4px;
-  transform: rotate(-45deg); background: var(--farbe-primaer);
-  border: 3px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,.3);
-  display: grid; place-items: center;
-}
-.pin > span { transform: rotate(45deg); font-size: 19px; }
-.pin > b {
-  position: absolute; top: -8px; right: -8px; transform: rotate(45deg);
-  min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px;
-  background: var(--farbe-akzent); color: var(--farbe-akzent-text);
-  font-size: 12px; display: grid; place-items: center; border: 2px solid #fff;
-}
-/* Pilotautomat (HAK) hervorheben. Wechselt der Pilotstandort, hier Name und Adresse anpassen */
-.pin-huelle[title="HAK St. Pölten"] { z-index: 900 !important; }
-.pin-huelle[title="HAK St. Pölten"] .pin:not(.gedimmt) { background: var(--farbe-akzent); border-color: var(--farbe-primaer); }
-.pin-huelle[title="HAK St. Pölten"] .pin:not(.gedimmt) > b { background: var(--farbe-primaer); color: var(--farbe-akzent); }
-.automat-karte[href="#/automat/hak"] .titel::after {
-  content: "Pilotautomat"; display: inline-block; margin-left: 8px; padding: 2px 7px; border-radius: 6px;
-  font-size: 10.5px; font-weight: 600; vertical-align: 2px;
-  background: var(--farbe-akzent); color: var(--farbe-akzent-text);
-}
-/* Die HTL liegt direkt neben der HAK: Pin um die Spitze nach links kippen, damit beide sichtbar sind */
-.pin-huelle[title="HTL St. Pölten"] .pin { transform: translate(-24px, 9px) rotate(-50deg) rotate(-45deg); }
-.pin-huelle[title="HTL St. Pölten"] .pin > :is(span, b) { transform: rotate(95deg); }
-.pin.gedimmt { background: #9aa5a0; }
-.pin.gedimmt > b { background: #fff; color: #666; border-color: #ccc; }
-
-/* ---------- Automaten-Ansicht ---------- */
-.zurueck {
-  background: none; border: none; padding: 6px 0; margin-bottom: 8px;
-  color: var(--farbe-primaer); font-weight: 600;
-}
-.automat-kopf { padding: 16px; display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; flex-wrap: wrap; }
-.automat-kopf .typ-icon { width: 56px; height: 56px; font-size: 28px; }
-.automat-kopf h1 { font-size: 22px; }
-.automat-kopf .info { color: var(--farbe-text-leise); font-size: 14px; }
-.automat-kopf .aktionen { margin-left: auto; display: flex; gap: 8px; align-items: center; }
-/* Handy: Icon, Text und „Route“ nebeneinander, damit die Produkte früher kommen */
-@media (max-width: 600px) {
-  .automat-kopf { position: relative; flex-wrap: nowrap; gap: 12px; padding: 14px; }
-  .automat-kopf .typ-icon { width: 44px; height: 44px; font-size: 22px; }
-  .automat-kopf h1 { font-size: 20px; min-height: 36px; padding-right: 96px; display: flex; align-items: center; }
-  .automat-kopf .info { font-size: 13px; }
-  .automat-kopf .ampel { gap: 4px 8px; font-size: 12px; }
-  .automat-kopf .aktionen { position: absolute; top: 14px; right: 14px; }
-  .automat-kopf .aktionen .knopf { padding: 7px 12px; font-size: 13px; }
-}
-/* Schmale Handys: Ampel-Werte bleiben in einer Zeile */
-@media (max-width: 374px) {
-  .automat-kopf { gap: 10px; padding: 14px 12px; }
-  .automat-kopf .typ-icon { width: 36px; height: 36px; font-size: 19px; }
-  .automat-kopf .aktionen { right: 12px; }
-  .automat-kopf .ampel { column-gap: 6px; font-size: 11.5px; letter-spacing: -.01em; }
-  .automat-kopf .ampel span { gap: 3px; }
-  .automat-kopf .punkt { width: 7px; height: 7px; }
-}
-@media (max-width: 350px) { .automat-kopf .ampel { margin-left: -46px; margin-top: 8px; } }
-
-.knopf {
-  display: inline-flex; align-items: center; gap: 6px; justify-content: center;
-  padding: 9px 16px; border-radius: 999px; border: none;
-  background: var(--farbe-primaer); color: #fff; font-weight: 600; text-decoration: none; font-size: 14px;
-}
-.knopf:hover { filter: brightness(1.12); }
-.knopf.leise { background: var(--farbe-primaer-hell); color: var(--farbe-primaer); }
-.knopf.klein { padding: 6px 12px; font-size: 13px; }
-.knopf:disabled { opacity: .5; cursor: default; }
-
-.kategorie-titel { font-size: 15px; margin: 18px 0 8px; color: var(--farbe-text-leise); font-weight: 600; }
-.produkt-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
-.produkt-karte {
-  position: relative; padding: 12px; text-align: left; color: inherit;
-  display: flex; flex-direction: column; gap: 6px;
-}
-.produkt-karte:hover { border-color: var(--farbe-primaer); }
-.produkt-karte.leer { background: var(--farbe-hintergrund); box-shadow: none; }
-.produkt-karte.leer .produkt-bild { opacity: .45; filter: grayscale(1); }
-.produkt-karte.leer .name, .produkt-karte.leer .preis { color: var(--farbe-text-leise); }
-.produkt-karte .favorit-stern { position: absolute; top: 10px; right: 12px; font-size: 16px; }
-.produkt-bild {
-  width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center;
-  font-size: 28px; background: var(--farbe-primaer-hell);
-}
-.produkt-bild img { width: 100%; height: 100%; object-fit: contain; }
-.produkt-karte .name { font-weight: 600; font-size: 14px; line-height: 1.25; }
-.produkt-karte .portion { font-size: 12px; color: var(--farbe-text-leise); }
-.produkt-karte .unten { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-top: auto; gap: 6px; }
-.preis { font-weight: 750; font-size: 16px; }
-.preis-block { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
-.produkt-karte .preis-block { display: grid; justify-items: start; line-height: 1.2; }
-.preis-alt { font-size: 12.5px; color: var(--farbe-text-leise); }
-.preis.angebot { color: var(--farbe-primaer); }
-.preis.folgt { font-size: 13px; font-weight: 600; color: var(--farbe-text-leise); }
-.nw-folgen { font-size: 13.5px; color: var(--farbe-text-leise); margin: 0; padding: 10px 12px; border-radius: var(--radius-klein); background: var(--farbe-hintergrund); }
-.pfand { font-size: 11.5px; color: var(--farbe-text-leise); font-weight: 500; white-space: nowrap; }
-.detail-kopf .preis { font-size: 15px; color: var(--farbe-text); }
-
-.status { font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
-.status.ok { background: color-mix(in srgb, var(--farbe-ok) 14%, transparent); color: var(--farbe-ok-text); }
-.status.fast { background: color-mix(in srgb, var(--farbe-fast) 16%, transparent); color: var(--farbe-fast-text); }
-.status.leer { background: color-mix(in srgb, var(--farbe-leer) 14%, transparent); color: var(--farbe-leer-text); }
-
-.labels { display: flex; flex-wrap: wrap; gap: 4px; }
-.label { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 6px; color: #fff; }
-.label.protein { background: var(--label-protein); }
-.label.zuckerfrei { background: var(--label-zuckerfrei); }
-.label.vegan { background: var(--label-vegan); }
-.label.gekuehlt { background: var(--label-gekuehlt); }
-.label.angebot { background: var(--farbe-akzent); color: var(--farbe-akzent-text); }
-
-.leer-hinweis { padding: 24px; text-align: center; color: var(--farbe-text-leise); }
-
-/* ---------- Wünsche ---------- */
-.wuensche { margin-top: 24px; padding: 16px; }
-.wuensche h2 { font-size: 18px; }
-.wuensche .unterzeile { color: var(--farbe-text-leise); font-size: 13.5px; margin: 4px 0 12px; }
-.wunsch-form { display: flex; gap: 8px; margin-bottom: 12px; }
-.eingabe {
-  flex: 1; min-width: 0; padding: 9px 14px; border-radius: 999px;
-  border: 1px solid var(--farbe-rand); background: var(--farbe-hintergrund);
-}
-.eingabe:focus { outline: 2px solid var(--farbe-primaer); border-color: transparent; }
-.wunsch-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.wunsch { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius-klein); background: var(--farbe-hintergrund); }
-.wunsch .text { flex: 1; }
-.like {
-  display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
-  border: 1px solid var(--farbe-rand); background: var(--farbe-karte); font-size: 13px; font-weight: 600;
-}
-.like[aria-pressed="true"] { background: var(--farbe-primaer); color: #fff; border-color: var(--farbe-primaer); }
-
-/* ---------- Produkt-Details (Dialog) ---------- */
-dialog.detail {
-  border: none; padding: 0; border-radius: 20px; width: min(520px, calc(100vw - 24px));
-  max-height: calc(100vh - 40px); box-shadow: 0 20px 60px rgba(0,0,0,.3);
-  background: var(--farbe-karte); color: var(--farbe-text);
-}
-dialog.detail::backdrop { background: rgba(10, 20, 15, .45); }
-.detail-inhalt { padding: 20px; }
-.detail-kopf { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; padding-right: 36px; }
-.detail-kopf .produkt-bild { width: 72px; height: 72px; font-size: 40px; flex: 0 0 auto; }
-.detail-kopf h2 { font-size: 20px; }
-.favorit-knopf { margin-top: 8px; }
-.favorit-knopf[aria-pressed="true"] { background: var(--farbe-akzent); color: var(--farbe-akzent-text); }
-.schliessen {
-  position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
-  border: none; background: var(--farbe-hintergrund); font-size: 18px;
-}
-.detail h3 { font-size: 14px; margin: 18px 0 8px; color: var(--farbe-text-leise); text-transform: uppercase; letter-spacing: .05em; }
-.tabelle { width: 100%; border-collapse: collapse; font-size: 14px; }
-.tabelle th, .tabelle td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--farbe-rand); }
-.tabelle th { font-weight: 600; color: var(--farbe-text-leise); font-size: 12.5px; }
-.tabelle td.zahl, .tabelle th.zahl { text-align: right; font-variant-numeric: tabular-nums; }
-.tabelle tr.hervor td { font-weight: 700; }
-.quelle { font-size: 12px; color: var(--farbe-text-leise); margin-top: 8px; }
-.quelle.ungeprueft::before { content: "⚠ "; }
-.verfuegbar-liste { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-.verfuegbar-liste a { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-decoration: none; color: inherit; padding: 8px 10px; border-radius: var(--radius-klein); background: var(--farbe-hintergrund); }
-
-/* ---------- Leaflet-Anpassungen ---------- */
-.leaflet-container { font-family: var(--schrift); }
-.leaflet-tooltip { font-weight: 600; }
+@media (max-width: 374px) { .kopf nav { gap: 12px; font-size: 15px; } .marke { font-size: 23px; gap: 5px; } .zeichen { width: 23px; height: 23px; } }
